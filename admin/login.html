@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | SomDecor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config={theme:{extend:{colors:{cream:'#F5F0E8',terracotta:'#C17F59',sage:'#8B9A7D',walnut:'#5C4033',charcoal:'#2C2C2C'}}}}</script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+    <link href="admin.css" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-cream flex items-center justify-center p-4" style="font-family:'DM Sans',sans-serif">
+    <div class="w-full max-w-md">
+        <div class="bg-white rounded-3xl shadow-xl border border-walnut/5 overflow-hidden">
+            <div class="bg-gradient-to-br from-walnut to-charcoal px-8 py-10 text-center">
+                <h1 class="text-3xl font-semibold text-cream" style="font-family:'Playfair Display',serif">SomDecor Admin</h1>
+                <p class="text-cream/80 text-sm mt-2">Sign in to manage your store</p>
+            </div>
+            <div class="p-8">
+                <form id="login-form" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-walnut mb-2">Username</label>
+                        <input type="text" id="username" name="username" required 
+                            class="input-field w-full px-4 py-3 rounded-xl border border-walnut/20 focus:ring-2 focus:ring-terracotta/40 focus:border-terracotta outline-none transition"
+                            placeholder="admin" autocomplete="username">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-walnut mb-2">Password</label>
+                        <input type="password" id="password" name="password" required 
+                            class="input-field w-full px-4 py-3 rounded-xl border border-walnut/20 focus:ring-2 focus:ring-terracotta/40 focus:border-terracotta outline-none transition"
+                            placeholder="••••••••" autocomplete="current-password">
+                    </div>
+                    <p id="error-msg" class="text-red-600 text-sm hidden p-3 bg-red-50 rounded-xl"></p>
+                    <button type="submit" id="submit-btn"
+                        class="w-full py-3.5 bg-walnut text-cream font-medium rounded-xl hover:bg-charcoal transition shadow-sm hover:shadow-md">
+                        Sign In
+                    </button>
+                </form>
+            </div>
+        </div>
+        <p class="text-center text-walnut/50 text-sm mt-6">© 2026 SomDecor</p>
+        <p class="text-center text-walnut/40 text-xs mt-2">Use http://localhost:5000/admin for full access</p>
+    </div>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const errorEl = document.getElementById('error-msg');
+            const btn = document.getElementById('submit-btn');
+            errorEl.classList.add('hidden');
+            btn.disabled = true;
+            btn.textContent = 'Signing in...';
+            try {
+                const isBackend = window.location.port === '5000' || (window.location.port === '' && window.location.hostname === 'localhost');
+                const apiBase = isBackend ? '' : 'http://localhost:5000';
+                const res = await fetch(apiBase + '/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ username, password })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok) {
+                    window.location.href = apiBase + '/admin/';
+                    return;
+                }
+                errorEl.textContent = data.error || 'Login failed';
+                errorEl.classList.remove('hidden');
+            } catch (err) {
+                errorEl.textContent = 'Connection error. Is the server running?';
+                errorEl.classList.remove('hidden');
+            }
+            btn.disabled = false;
+            btn.textContent = 'Sign In';
+        });
+    </script>
+</body>
+</html>

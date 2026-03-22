@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders | Admin - SomDecor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config={theme:{extend:{colors:{cream:'#F5F0E8',terracotta:'#C17F59',sage:'#8B9A7D',walnut:'#5C4033',charcoal:'#2C2C2C'}}}}</script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+    <link href="admin.css" rel="stylesheet">
+    <script src="../js/config.js"></script>
+    <script src="admin-nav.js"></script>
+</head>
+<body class="min-h-screen bg-cream text-walnut" style="font-family:'DM Sans',sans-serif">
+    <div class="flex min-h-screen">
+        <aside class="admin-sidebar w-64 text-cream p-6 flex flex-col">
+            <h1 class="logo text-2xl font-semibold mb-8">SomDecor Admin</h1>
+            <nav id="admin-nav" class="admin-nav space-y-1"></nav>
+            <div class="mt-auto pt-8 border-t border-cream/20 space-y-2">
+                <a href="../index.html" target="_blank" class="flex items-center gap-2 text-cream/70 hover:text-cream text-sm transition">View Site →</a>
+                <button onclick="logout()" class="flex items-center gap-2 text-cream/70 hover:text-cream text-sm transition">Logout</button>
+            </div>
+        </aside>
+        <main class="flex-1 p-8 overflow-auto">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex justify-between items-center mb-8">
+                    <div>
+                        <h2 class="text-3xl font-bold text-walnut">Dalabka (Orders)</h2>
+                        <p class="text-walnut/60 mt-1">Maamul dalabka macamiilada</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 items-center">
+                        <button onclick="filterOrders('all')" id="filter-all" class="filter-btn px-4 py-2 rounded-xl border border-walnut/20 hover:border-terracotta transition">Oo Dhan</button>
+                        <button onclick="filterOrders('pending')" id="filter-pending" class="filter-btn px-4 py-2 rounded-xl border border-walnut/20 hover:border-terracotta transition">Pending</button>
+                        <button onclick="filterOrders('done')" id="filter-done" class="filter-btn px-4 py-2 rounded-xl border border-walnut/20 hover:border-terracotta transition">Done</button>
+                        <span class="border-l border-walnut/20 h-6 mx-1 hidden sm:block"></span>
+                        <button onclick="clearSelected()" id="btn-clear-selected" class="px-4 py-2 rounded-xl border border-red-200 text-red-700 hover:bg-red-50 transition text-sm hidden">Tir Dooratay</button>
+                        <button onclick="clearAll()" class="px-4 py-2 rounded-xl border border-red-200 text-red-700 hover:bg-red-50 transition text-sm">Tir Dhammaan</button>
+                    </div>
+                </div>
+                <div id="select-actions" class="hidden mb-4 flex items-center gap-4 flex-wrap">
+                    <label class="flex items-center gap-2 cursor-pointer text-walnut/80 text-sm">
+                        <input type="checkbox" id="select-all" onchange="toggleSelectAll(this.checked)" class="rounded border-walnut/30 text-terracotta focus:ring-terracotta">
+                        <span>Dooro Dhammaan</span>
+                    </label>
+                </div>
+                <p id="loading-msg" class="p-8 text-center text-walnut/50">Loading...</p>
+                <div id="orders-list" class="space-y-4 hidden"></div>
+                <div id="orders-empty" class="hidden text-center py-16">
+                    <p class="text-walnut/60">Ma jiraan dalab.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script>
+        const BASE = (window.API_BASE ?? '').toString();
+        const API = BASE ? BASE + '/api' : '/api';
+        const fetchOpts = { credentials: 'include' };
+        function getLoginUrl() { return BASE + '/admin/login.html'; }
+        function handle401(res) { if (res.status === 401) { window.location.href = getLoginUrl(); return true; } return false; }
+        async function logout() { await fetch(BASE + '/api/auth/logout', { method: 'POST', credentials: 'include' }); window.location.href = getLoginUrl(); }
+
+        let allOrders = [];
+        let currentFilter = 'all';
+        let selectedIds = new Set();
+
+        async function loadOrders() {
+            const res = await fetch(`${API}/orders`, fetchOpts);
+            if (handle401(res)) return;
+            if (!res.ok) {
+                const err = await res.text();
+                document.getElementById('loading-msg').textContent = 'Error loading orders ('.concat(res.status, '). Fadlan logout kadibna login.');
+                document.getElementById('loading-msg').classList.remove('hidden');
+                return;
+            }
+            const data = await res.json();
+            allOrders = Array.isArray(data) ? data : [];
+            document.getElementById('loading-msg').classList.add('hidden');
+            filterOrders(currentFilter);
+        }
+
+        function filterOrders(f) {
+            currentFilter = f;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('bg-terracotta', 'text-cream', 'border-terracotta'));
+            const btn = document.getElementById('filter-' + f);
+            if (btn) btn.classList.add('bg-terracotta', 'text-cream', 'border-terracotta');
+            renderOrders();
+        }
+
+        function toggleSelect(id, checked) {
+            if (checked) selectedIds.add(id); else selectedIds.delete(id);
+            updateSelectUI();
+        }
+        function toggleSelectAll(checked) {
+            const filtered = currentFilter === 'all' ? allOrders : allOrders.filter(o => o.status === currentFilter);
+            filtered.forEach(o => { if (checked) selectedIds.add(o._id); else selectedIds.delete(o._id); });
+            updateSelectUI();
+        }
+        function updateSelectUI() {
+            const filtered = currentFilter === 'all' ? allOrders : allOrders.filter(o => o.status === currentFilter);
+            const selActions = document.getElementById('select-actions');
+            const selAll = document.getElementById('select-all');
+            const btn = document.getElementById('btn-clear-selected');
+            if (!selActions || !selAll || !btn) return;
+            selActions.classList.toggle('hidden', filtered.length === 0);
+            selAll.checked = filtered.length > 0 && filtered.every(o => selectedIds.has(o._id));
+            const someSelected = filtered.some(o => selectedIds.has(o._id));
+            selAll.indeterminate = someSelected && !selAll.checked;
+            btn.classList.toggle('hidden', selectedIds.size === 0);
+        }
+        async function clearSelected() {
+            if (selectedIds.size === 0) return;
+            if (!confirm(`${selectedIds.size} dalab ayaad tirti doontaa. Ma hubtaa?`)) return;
+            const res = await fetch(`${API}/orders`, {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ids: Array.from(selectedIds) }),
+                credentials: 'include'
+            });
+            if (handle401(res)) return;
+            if (!res.ok) { alert('Error clearing orders'); return; }
+            selectedIds.clear();
+            await loadOrders();
+        }
+        async function clearAll() {
+            const count = allOrders.length;
+            if (count === 0) return;
+            if (!confirm(`Dhammaan ${count} dalabka oo dhan ayaad tirti doontaa. Ma hubtaa?`)) return;
+            const res = await fetch(`${API}/orders`, {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({}),
+                credentials: 'include'
+            });
+            if (handle401(res)) return;
+            if (!res.ok) { alert('Error clearing orders'); return; }
+            selectedIds.clear();
+            await loadOrders();
+        }
+        function renderOrders() {
+            const filtered = currentFilter === 'all' ? allOrders : allOrders.filter(o => o.status === currentFilter);
+            const list = document.getElementById('orders-list');
+            const empty = document.getElementById('orders-empty');
+            if (filtered.length === 0) {
+                list.classList.add('hidden');
+                document.getElementById('select-actions').classList.add('hidden');
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+            list.classList.remove('hidden');
+            list.innerHTML = filtered.map(o => {
+                const name = o.customer?.name || [o.customer?.firstName, o.customer?.lastName].filter(Boolean).join(' ') || '-';
+                const date = o.createdAt ? new Date(o.createdAt).toLocaleString() : '-';
+                const itemsText = (o.items || []).map(i => `${i.name} x${i.quantity} = $${(i.subtotal || 0).toFixed(2)}`).join('; ');
+                const statusBadge = o.status === 'done' ? '<span class="px-2 py-1 rounded-lg bg-sage/30 text-sage text-sm font-medium">Done</span>' : '<span class="px-2 py-1 rounded-lg bg-amber-100 text-amber-800 text-sm font-medium">Pending</span>';
+                const markBtn = o.status === 'pending' ? `<button onclick="markDone('${o._id}')" class="px-4 py-2 bg-sage text-cream rounded-xl hover:bg-sage/90 transition text-sm">Mark Done</button>` : '';
+                const checked = selectedIds.has(o._id) ? ' checked' : '';
+                return `
+                <div class="bg-white rounded-2xl shadow-sm border border-walnut/5 p-6 admin-card-hover flex gap-3">
+                    <label class="flex-shrink-0 pt-0.5 cursor-pointer">
+                        <input type="checkbox" class="order-check rounded border-walnut/30 text-terracotta focus:ring-terracotta" data-id="${o._id}"${checked} onchange="toggleSelect('${o._id}', this.checked)">
+                    </label>
+                    <div class="flex-1 min-w-0">
+                    <div class="flex flex-wrap justify-between items-start gap-4 mb-4">
+                        <div>
+                            <p class="font-semibold text-walnut text-lg">${escapeHtml(name)}</p>
+                            <p class="text-sm text-walnut/60">${escapeHtml(o.customer?.email || '-')}</p>
+                            <p class="text-sm text-walnut/60">${escapeHtml(o.customer?.phone || '-')}</p>
+                            <p class="text-sm text-walnut/60">${escapeHtml(o.customer?.address || '-')}</p>
+                        </div>
+                        <div class="text-right">
+                            ${statusBadge}
+                            <p class="text-walnut/60 text-sm mt-2">${date}</p>
+                            ${markBtn}
+                        </div>
+                    </div>
+                    <div class="border-t border-walnut/10 pt-4">
+                        <p class="text-sm font-medium text-walnut mb-2">Alaab:</p>
+                        <p class="text-sm text-walnut/70">${escapeHtml(itemsText || '-')}</p>
+                        <p class="mt-2 font-semibold text-walnut">Wadarta Guud: $${(o.total || 0).toFixed(2)}</p>
+                    </div>
+                    </div>
+                </div>
+            `;
+            }).join('');
+            updateSelectUI();
+        }
+
+        function escapeHtml(s) {
+            if (!s) return '';
+            const d = document.createElement('div');
+            d.textContent = s;
+            return d.innerHTML;
+        }
+
+        async function markDone(id) {
+            const res = await fetch(`${API}/orders/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status: 'done' }),
+                credentials: 'include'
+            });
+            if (handle401(res)) return;
+            if (!res.ok) { alert('Error updating order'); return; }
+            await loadOrders();
+        }
+
+        document.getElementById('filter-all')?.classList.add('bg-terracotta', 'text-cream', 'border-terracotta');
+        loadOrders();
+    </script>
+</body>
+</html>

@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>document.documentElement.setAttribute('data-theme',localStorage.getItem('somdecor_theme')||'light');</script>
+    <title>SomDecor | Curated Home Decor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#F5F0E8',
+                        terracotta: '#C17F59',
+                        sage: '#8B9A7D',
+                        walnut: '#5C4033',
+                        charcoal: '#2C2C2C',
+                    },
+                    fontFamily: {
+                        display: ['Playfair Display', 'serif'],
+                        body: ['DM Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="font-body text-charcoal bg-cream antialiased">
+    <!-- Navigation -->
+    <nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 bg-cream/95 backdrop-blur-md border-b border-walnut/10 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <div class="flex items-center gap-2">
+                    <button id="menu-toggle" class="md:hidden p-2 -ml-2 rounded-lg hover:bg-walnut/10 transition" aria-label="Menu">
+                        <svg class="w-6 h-6 text-walnut" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                    <a href="index.html" class="font-display text-2xl md:text-3xl font-semibold text-walnut">SomDecor</a>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="index.html" class="text-terracotta font-medium nav-link-anim">Home</a>
+                    <a href="products.html" class="text-walnut font-medium hover:text-terracotta transition nav-link-anim">Shop</a>
+                    <a href="products.html?category=lighting" class="text-walnut font-medium hover:text-terracotta transition nav-link-anim">Lighting</a>
+                    <a href="products.html?category=furniture" class="text-walnut font-medium hover:text-terracotta transition nav-link-anim">Furniture</a>
+                    <a href="products.html?category=decor" class="text-walnut font-medium hover:text-terracotta transition nav-link-anim">Decor</a>
+                    <a href="about.html" class="text-walnut font-medium hover:text-terracotta transition nav-link-anim">About</a>
+                    <a href="contact.html" class="text-walnut font-medium hover:text-terracotta transition nav-link-anim">Contact</a>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="theme-toggle" onclick="toggleTheme()" class="p-2 rounded-full hover:bg-walnut/10 transition" aria-label="Toggle theme">
+                        <svg id="theme-sun" class="w-5 h-5 text-walnut" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                        <svg id="theme-moon" class="w-5 h-5 text-walnut hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                    </button>
+                    <a href="cart.html" class="relative p-2 hover:text-terracotta transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-terracotta text-white text-xs w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden border-t border-walnut/10 py-4 px-4">
+            <div class="flex flex-col gap-3">
+                <a href="index.html" class="text-walnut font-medium">Home</a>
+                <a href="products.html" class="text-walnut font-medium">Shop</a>
+                <a href="products.html?category=lighting" class="text-walnut font-medium">Lighting</a>
+                <a href="products.html?category=furniture" class="text-walnut font-medium">Furniture</a>
+                <a href="products.html?category=decor" class="text-walnut font-medium">Decor</a>
+                <a href="about.html" class="text-walnut font-medium">About</a>
+                <a href="contact.html" class="text-walnut font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section - Image Slider -->
+    <section class="relative min-h-[95vh] flex items-center pt-20 overflow-hidden">
+        <!-- Slider Container -->
+        <div id="hero-slider" class="absolute inset-0">
+            <!-- Slide 1 -->
+            <div class="hero-slide active" data-slide="0">
+                <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1920&h=1080&fit=crop" alt="Modern living room" class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-r from-walnut/80 via-walnut/50 to-transparent"></div>
+                <div class="absolute inset-0 flex items-center">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                        <div class="max-w-2xl">
+                            <span class="hero-content inline-block text-sage font-medium uppercase tracking-widest text-sm mb-4 opacity-0">Curated for your space</span>
+                            <h1 class="hero-content font-display text-5xl md:text-7xl font-semibold text-cream leading-tight mb-6 drop-shadow-lg opacity-0">
+                                Transform Your Home Into a Sanctuary
+                            </h1>
+                            <p class="hero-content text-lg text-cream/90 mb-8 max-w-lg opacity-0">
+                                Discover handpicked furniture, lighting, and decor that bring warmth and character to every room.
+                            </p>
+                            <div class="hero-content flex flex-wrap gap-4 opacity-0">
+                                <a href="products.html" class="inline-flex items-center px-8 py-4 bg-terracotta text-cream font-medium rounded-full hover:bg-terracotta/90 transition-all duration-300 shadow-lg btn-glow">
+                                    Shop Collection
+                                </a>
+                                <a href="products.html?category=decor" class="inline-flex items-center px-8 py-4 border-2 border-cream text-cream font-medium rounded-full hover:bg-cream hover:text-walnut transition-all duration-300">
+                                    Explore Decor
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="hero-slide" data-slide="1">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1920&h=1080&fit=crop" alt="Elegant interior" class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-charcoal/40 to-transparent"></div>
+                <div class="absolute inset-0 flex items-center">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                        <div class="max-w-2xl">
+                            <span class="hero-content inline-block text-terracotta font-medium uppercase tracking-widest text-sm mb-4 opacity-0">New Arrivals</span>
+                            <h1 class="hero-content font-display text-5xl md:text-7xl font-semibold text-cream leading-tight mb-6 drop-shadow-lg opacity-0">
+                                Spring 2025 Collection
+                            </h1>
+                            <p class="hero-content text-lg text-cream/90 mb-8 max-w-lg opacity-0">
+                                Fresh pieces to refresh your space. Limited edition designs from top artisans.
+                            </p>
+                            <div class="hero-content flex flex-wrap gap-4 opacity-0">
+                                <a href="products.html" class="inline-flex items-center px-8 py-4 bg-terracotta text-cream font-medium rounded-full hover:bg-terracotta/90 transition-all duration-300 shadow-lg btn-glow">Shop New</a>
+                                <a href="about.html" class="inline-flex items-center px-8 py-4 border-2 border-cream text-cream font-medium rounded-full hover:bg-cream hover:text-walnut transition-all duration-300">Our Story</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 3 -->
+            <div class="hero-slide" data-slide="2">
+                <img src="https://images.unsplash.com/photo-1617325247661-675ab4b64ae2?w=1920&h=1080&fit=crop" alt="Cozy home" class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-r from-walnut/90 via-walnut/60 to-transparent"></div>
+                <div class="absolute inset-0 flex items-center">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                        <div class="max-w-2xl">
+                            <span class="hero-content inline-block text-sage font-medium uppercase tracking-widest text-sm mb-4 opacity-0">Lighting & Furniture</span>
+                            <h1 class="hero-content font-display text-5xl md:text-7xl font-semibold text-cream leading-tight mb-6 drop-shadow-lg opacity-0">
+                                Where Comfort Meets Style
+                            </h1>
+                            <p class="hero-content text-lg text-cream/90 mb-8 max-w-lg opacity-0">
+                                Premium lighting and furniture crafted for those who value both aesthetics and comfort.
+                            </p>
+                            <div class="hero-content flex flex-wrap gap-4 opacity-0">
+                                <a href="products.html?category=lighting" class="inline-flex items-center px-8 py-4 bg-terracotta text-cream font-medium rounded-full hover:bg-terracotta/90 transition-all duration-300 shadow-lg btn-glow">Shop Lighting</a>
+                                <a href="products.html?category=furniture" class="inline-flex items-center px-8 py-4 border-2 border-cream text-cream font-medium rounded-full hover:bg-cream hover:text-walnut transition-all duration-300">Shop Furniture</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slider Navigation Arrows -->
+        <button id="hero-prev" class="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-cream/20 backdrop-blur-sm flex items-center justify-center text-cream hover:bg-cream/40 transition-all duration-300" aria-label="Previous slide">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button id="hero-next" class="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-cream/20 backdrop-blur-sm flex items-center justify-center text-cream hover:bg-cream/40 transition-all duration-300" aria-label="Next slide">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </button>
+
+        <!-- Slider Dots -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-3">
+            <button class="hero-dot w-3 h-3 rounded-full transition-all duration-300 active" data-slide="0" aria-label="Go to slide 1"></button>
+            <button class="hero-dot w-3 h-3 rounded-full transition-all duration-300" data-slide="1" aria-label="Go to slide 2"></button>
+            <button class="hero-dot w-3 h-3 rounded-full transition-all duration-300" data-slide="2" aria-label="Go to slide 3"></button>
+        </div>
+    </section>
+
+    <!-- Promotional Banners Section -->
+    <section class="py-12 bg-cream relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 reveal">
+                <span class="text-sage font-medium uppercase tracking-[0.2em] text-sm">Special Offers</span>
+                <h2 class="font-display text-3xl md:text-4xl font-semibold text-walnut mt-2">Promotional Banners</h2>
+            </div>
+            <div id="promo-banner-slider" class="relative rounded-2xl overflow-hidden shadow-2xl">
+                <div id="promo-slides-container">
+                <div class="promo-slide active" data-promo="0">
+                    <div class="relative min-h-[320px] md:min-h-[400px] flex items-center">
+                        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1400&h=600&fit=crop" alt="Sale" class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-r from-walnut/90 via-walnut/60 to-transparent"></div>
+                        <div class="relative z-10 p-8 md:p-16 max-w-2xl">
+                            <span class="inline-block px-4 py-1 rounded-full bg-terracotta text-cream text-sm font-semibold mb-4 animate-pulse-soft">Limited Time</span>
+                            <h3 class="font-display text-4xl md:text-6xl font-bold text-cream mb-4">Up to 30% Off</h3>
+                            <p class="text-cream/90 text-lg mb-6">Spring Collection. Transform your space with our curated selection.</p>
+                            <a href="products.html" class="inline-flex items-center px-8 py-4 bg-terracotta text-cream font-semibold rounded-full hover:bg-terracotta/90 transition shadow-lg">
+                                Shop Sale <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="promo-slide" data-promo="1">
+                    <div class="relative min-h-[320px] md:min-h-[400px] flex items-center">
+                        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1400&h=600&fit=crop" alt="Free Shipping" class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-r from-charcoal/90 via-charcoal/50 to-transparent"></div>
+                        <div class="relative z-10 p-8 md:p-16 max-w-2xl">
+                            <span class="inline-block px-4 py-1 rounded-full bg-sage text-cream text-sm font-semibold mb-4">Free Delivery</span>
+                            <h3 class="font-display text-4xl md:text-6xl font-bold text-cream mb-4">Free Shipping Over $150</h3>
+                            <p class="text-cream/90 text-lg mb-6">No code needed. Complimentary delivery on all qualifying orders.</p>
+                            <a href="products.html" class="inline-flex items-center px-8 py-4 bg-sage text-cream font-semibold rounded-full hover:bg-sage/90 transition shadow-lg">
+                                Start Shopping <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="promo-slide" data-promo="2">
+                    <div class="relative min-h-[320px] md:min-h-[400px] flex items-center">
+                        <img src="https://images.unsplash.com/photo-1617325247661-675ab4b64ae2?w=1400&h=600&fit=crop" alt="New Arrivals" class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-r from-terracotta/90 via-terracotta/60 to-transparent"></div>
+                        <div class="relative z-10 p-8 md:p-16 max-w-2xl">
+                            <span class="inline-block px-4 py-1 rounded-full bg-cream/20 text-cream text-sm font-semibold mb-4 border border-cream/40">New</span>
+                            <h3 class="font-display text-4xl md:text-6xl font-bold text-cream mb-4">New Arrivals 2025</h3>
+                            <p class="text-cream/90 text-lg mb-6">Discover the latest pieces from our Spring collection.</p>
+                            <a href="products.html" class="inline-flex items-center px-8 py-4 bg-cream text-walnut font-semibold rounded-full hover:bg-white transition shadow-lg">
+                                Explore New <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                <button id="promo-prev" class="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white/20 backdrop-blur flex items-center justify-center text-cream hover:bg-white/40 transition" aria-label="Previous">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <button id="promo-next" class="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white/20 backdrop-blur flex items-center justify-center text-cream hover:bg-white/40 transition" aria-label="Next">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </button>
+                <div id="promo-dots" class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+                    <button class="promo-dot w-2.5 h-2.5 rounded-full bg-white/80 transition active" data-promo="0"></button>
+                    <button class="promo-dot w-2.5 h-2.5 rounded-full bg-white/40 transition" data-promo="1"></button>
+                    <button class="promo-dot w-2.5 h-2.5 rounded-full bg-white/40 transition" data-promo="2"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Bar -->
+    <section class="py-8 bg-gradient-to-r from-walnut/5 via-cream to-walnut/5 border-y border-walnut/10 reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="flex flex-col items-center gap-2 group hover:scale-105 transition-all duration-500 reveal">
+                    <div class="w-12 h-12 rounded-full bg-sage/20 flex items-center justify-center group-hover:bg-sage/30 transition">
+                        <svg class="w-6 h-6 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+                    </div>
+                    <span class="font-semibold text-walnut text-sm">Free Shipping</span>
+                    <span class="text-walnut/60 text-xs">Orders over $150</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 group hover:scale-105 transition-transform duration-300">
+                    <div class="w-12 h-12 rounded-full bg-terracotta/20 flex items-center justify-center group-hover:bg-terracotta/30 transition">
+                        <svg class="w-6 h-6 text-terracotta" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    </div>
+                    <span class="font-semibold text-walnut text-sm">Easy Returns</span>
+                    <span class="text-walnut/60 text-xs">30-day policy</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 group hover:scale-105 transition-all duration-500 reveal">
+                    <div class="w-12 h-12 rounded-full bg-sage/20 flex items-center justify-center group-hover:bg-sage/30 transition">
+                        <svg class="w-6 h-6 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </div>
+                    <span class="font-semibold text-walnut text-sm">Secure Payment</span>
+                    <span class="text-walnut/60 text-xs">100% protected</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 group hover:scale-105 transition-all duration-500 reveal">
+                    <div class="w-12 h-12 rounded-full bg-terracotta/20 flex items-center justify-center group-hover:bg-terracotta/30 transition">
+                        <svg class="w-6 h-6 text-terracotta" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    </div>
+                    <span class="font-semibold text-walnut text-sm">Expert Support</span>
+                    <span class="text-walnut/60 text-xs">24/7 help</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories with Images -->
+    <section class="py-20 bg-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%235C4033\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center mb-12 reveal">
+                <span class="inline-block text-sage font-medium uppercase tracking-widest text-sm mb-2">Explore</span>
+                <h2 class="font-display text-4xl md:text-5xl font-semibold text-walnut">Shop by Category</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <a href="products.html?category=lighting" class="group relative overflow-hidden rounded-2xl aspect-[4/3] shadow-xl shadow-walnut/10 hover:shadow-2xl hover:shadow-walnut/20 transition-all duration-500 reveal">
+                    <img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=800&h=600&fit=crop" alt="Lighting" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-walnut/90 via-walnut/40 to-transparent"></div>
+                    <div class="absolute inset-0 flex flex-col justify-end p-8">
+                        <h3 class="font-display text-2xl font-semibold text-cream mb-1">Lighting</h3>
+                        <p class="text-cream/80 text-sm mb-4">Chandeliers, lamps & pendants</p>
+                        <span class="inline-flex items-center text-cream font-medium group-hover:gap-3 transition-all">Shop Now <svg class="w-4 h-4 ml-2 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></span>
+                    </div>
+                </a>
+                <a href="products.html?category=furniture" class="group relative overflow-hidden rounded-2xl aspect-[4/3] shadow-xl shadow-walnut/10 hover:shadow-2xl hover:shadow-walnut/20 transition-all duration-500 reveal">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&h=600&fit=crop" alt="Furniture" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-walnut/90 via-walnut/40 to-transparent"></div>
+                    <div class="absolute inset-0 flex flex-col justify-end p-8">
+                        <h3 class="font-display text-2xl font-semibold text-cream mb-1">Furniture</h3>
+                        <p class="text-cream/80 text-sm mb-4">Tables, chairs & seating</p>
+                        <span class="inline-flex items-center text-cream font-medium group-hover:gap-3 transition-all">Shop Now <svg class="w-4 h-4 ml-2 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></span>
+                    </div>
+                </a>
+                <a href="products.html?category=decor" class="group relative overflow-hidden rounded-2xl aspect-[4/3] shadow-xl shadow-walnut/10 hover:shadow-2xl hover:shadow-walnut/20 transition-all duration-500 reveal">
+                    <img src="https://images.unsplash.com/photo-1616046229478-9901c5536a45?w=800&h=600&fit=crop" alt="Decor" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-walnut/90 via-walnut/40 to-transparent"></div>
+                    <div class="absolute inset-0 flex flex-col justify-end p-8">
+                        <h3 class="font-display text-2xl font-semibold text-cream mb-1">Decor</h3>
+                        <p class="text-cream/80 text-sm mb-4">Vases, art & accents</p>
+                        <span class="inline-flex items-center text-cream font-medium group-hover:gap-3 transition-all">Shop Now <svg class="w-4 h-4 ml-2 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="py-20 bg-gradient-to-b from-cream to-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:justify-between md:items-end gap-4 mb-10">
+                <div>
+                    <span class="text-sage font-medium uppercase tracking-widest text-sm">Bestsellers</span>
+                    <h2 class="font-display text-3xl md:text-4xl font-semibold text-walnut mt-1">Featured Pieces</h2>
+                </div>
+                <a href="products.html" class="inline-flex items-center text-terracotta font-medium hover:gap-2 transition-all">
+                    View All <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </a>
+            </div>
+            <div id="featured-products" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                <!-- Products loaded by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop by Room -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <span class="text-sage font-medium uppercase tracking-widest text-sm">Inspiration</span>
+                <h2 class="font-display text-3xl md:text-4xl font-semibold text-walnut mt-1">Shop by Room</h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <a href="products.html?category=furniture" class="group relative overflow-hidden rounded-xl aspect-square md:aspect-[3/4] img-zoom reveal">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=500&fit=crop" alt="Living Room" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-walnut/40 group-hover:bg-walnut/50 transition-colors flex items-end p-4">
+                        <span class="font-display font-semibold text-cream">Living Room</span>
+                    </div>
+                </a>
+                <a href="products.html?category=lighting" class="group relative overflow-hidden rounded-xl aspect-square md:aspect-[3/4] img-zoom reveal">
+                    <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=400&h=500&fit=crop" alt="Bedroom" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-walnut/40 group-hover:bg-walnut/50 transition-colors flex items-end p-4">
+                        <span class="font-display font-semibold text-cream">Bedroom</span>
+                    </div>
+                </a>
+                <a href="products.html?category=decor" class="group relative overflow-hidden rounded-xl aspect-square md:aspect-[3/4] img-zoom reveal">
+                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=500&fit=crop" alt="Dining" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-walnut/40 group-hover:bg-walnut/50 transition-colors flex items-end p-4">
+                        <span class="font-display font-semibold text-cream">Dining</span>
+                    </div>
+                </a>
+                <a href="products.html?category=decor" class="group relative overflow-hidden rounded-xl aspect-square md:aspect-[3/4] img-zoom reveal">
+                    <img src="https://images.unsplash.com/photo-1556909212-d5b604d0c90d?w=400&h=500&fit=crop" alt="Office" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-walnut/40 group-hover:bg-walnut/50 transition-colors flex items-end p-4">
+                        <span class="font-display font-semibold text-cream">Office</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Arrivals + Promo Banners -->
+    <section class="py-16 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+                <div class="lg:col-span-2 relative overflow-hidden rounded-2xl bg-walnut text-cream min-h-[280px] card-hover reveal">
+                    <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&h=400&fit=crop" alt="New Collection" class="absolute inset-0 w-full h-full object-cover opacity-60">
+                    <div class="absolute inset-0 bg-gradient-to-r from-walnut/95 to-walnut/60"></div>
+                    <div class="relative p-10 md:p-12 flex flex-col justify-center max-w-md">
+                        <span class="text-sage font-medium uppercase tracking-widest text-sm mb-2">New Collection</span>
+                        <h3 class="font-display text-3xl md:text-4xl font-semibold mb-3">Spring 2025</h3>
+                        <p class="text-cream/80 mb-6">Fresh arrivals to refresh your space. Limited edition pieces.</p>
+                        <a href="products.html" class="inline-flex w-fit px-6 py-3 bg-terracotta rounded-full font-medium hover:bg-terracotta/90 transition">Explore</a>
+                    </div>
+                </div>
+                <div class="relative overflow-hidden rounded-2xl bg-sage/20 min-h-[280px] border-2 border-sage/30 card-hover reveal">
+                    <div class="absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
+                        <span class="text-5xl mb-4">✨</span>
+                        <h3 class="font-display text-2xl font-semibold text-walnut mb-2">10% Off</h3>
+                        <p class="text-walnut/70 text-sm mb-4">Your first order when you join our newsletter</p>
+                        <form class="flex flex-col sm:flex-row gap-2 w-full max-w-xs">
+                            <input type="email" placeholder="Email" class="flex-1 px-4 py-3 rounded-full border border-walnut/20 text-walnut placeholder-walnut/50 focus:outline-none focus:ring-2 focus:ring-sage/50">
+                            <button type="submit" class="px-6 py-3 bg-sage text-cream rounded-full font-medium hover:bg-sage/90 transition">Join</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials / Reviews -->
+    <section class="py-24 bg-gradient-to-b from-white via-cream/30 to-white relative overflow-hidden">
+        <!-- Decorative elements -->
+        <div class="absolute top-20 left-0 w-64 h-64 bg-terracotta/5 rounded-full blur-3xl -translate-x-1/2"></div>
+        <div class="absolute bottom-20 right-0 w-80 h-80 bg-sage/10 rounded-full blur-3xl translate-x-1/2"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-walnut/5 rounded-full blur-3xl"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block text-sage font-medium uppercase tracking-[0.3em] text-sm mb-4">Reviews</span>
+                <h2 class="font-display text-4xl md:text-5xl font-semibold text-walnut mt-2">What Our Customers Say</h2>
+                <div class="flex justify-center gap-1 mt-6">
+                    <span class="inline-block w-12 h-0.5 bg-terracotta/60"></span>
+                    <span class="inline-block w-8 h-0.5 bg-terracotta/40"></span>
+                    <span class="inline-block w-4 h-0.5 bg-terracotta/20"></span>
+                </div>
+            </div>
+
+            <div id="testimonials-slider" class="relative overflow-hidden">
+                <div id="testimonials-track" class="flex gap-8 transition-transform duration-700 ease-out" style="transform: translateX(0);">
+                    <!-- Cards loaded by API - 3 visible at a time -->
+                </div>
+                <button id="testimonials-prev" class="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/90 shadow-lg flex items-center justify-center text-walnut hover:bg-terracotta hover:text-cream transition-all" aria-label="Previous">
+                    <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <button id="testimonials-next" class="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/90 shadow-lg flex items-center justify-center text-walnut hover:bg-terracotta hover:text-cream transition-all" aria-label="Next">
+                    <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </button>
+                <div id="testimonials-dots" class="flex justify-center gap-2 mt-8"></div>
+            </div>
+
+            <!-- Stats row -->
+            <div class="mt-16 flex flex-wrap justify-center gap-12 reveal">
+                <div class="text-center">
+                    <p class="font-display text-4xl font-semibold text-terracotta">4.8</p>
+                    <p class="text-walnut/60 text-sm mt-1">Average Rating</p>
+                </div>
+                <div class="text-center">
+                    <p class="font-display text-4xl font-semibold text-terracotta">2,500+</p>
+                    <p class="text-walnut/60 text-sm mt-1">Happy Reviews</p>
+                </div>
+                <div class="text-center">
+                    <p class="font-display text-4xl font-semibold text-terracotta">98%</p>
+                    <p class="text-walnut/60 text-sm mt-1">Would Recommend</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lookbook / Gallery -->
+    <section class="py-16 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <span class="text-sage font-medium uppercase tracking-widest text-sm">Gallery</span>
+                <h2 class="font-display text-3xl md:text-4xl font-semibold text-walnut mt-1">Styled for You</h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div class="aspect-square rounded-xl overflow-hidden img-zoom reveal">
+                    <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=400&h=400&fit=crop" alt="Interior" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="aspect-square rounded-xl overflow-hidden img-zoom reveal">
+                    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=400&h=400&fit=crop" alt="Interior" class="w-full h-full object-cover">
+                </div>
+                <div class="aspect-square rounded-xl overflow-hidden img-zoom reveal">
+                    <img src="https://images.unsplash.com/photo-1617325247661-675ab4b64ae2?w=400&h=400&fit=crop" alt="Interior" class="w-full h-full object-cover">
+                </div>
+                <div class="aspect-square rounded-xl overflow-hidden img-zoom reveal">
+                    <img src="https://images.unsplash.com/photo-1615873968403-89e068629265?w=400&h=400&fit=crop" alt="Interior" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Banner -->
+    <section class="py-24 bg-walnut text-cream relative overflow-hidden reveal">
+        <div class="absolute inset-0 opacity-20" style="background-image: url('data:image/svg+xml,%3Csvg width=\'40\' height=\'40\' viewBox=\'0 0 40 40\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M0 40L40 0H20L0 20M40 20V40H20L40 20z\' fill=\'%23F5F0E8\' fill-opacity=\'0.4\' fill-rule=\'evenodd\'/%3E%3C/svg%3E');"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
+            <h2 class="font-display text-3xl md:text-5xl font-semibold mb-4">Free Shipping on Orders Over $150</h2>
+            <p class="text-cream/80 text-lg mb-8 max-w-2xl mx-auto">Bring elegance home with complimentary delivery on qualifying orders. No code needed.</p>
+            <a href="products.html" class="inline-flex items-center px-10 py-4 bg-terracotta text-cream font-medium rounded-full hover:bg-terracotta/90 transition shadow-lg">
+                Start Shopping <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-main relative overflow-hidden bg-charcoal">
+        <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-terracotta/50 to-transparent"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-16">
+                <div class="lg:col-span-2">
+                    <a href="index.html" class="font-display text-3xl font-semibold text-cream inline-block mb-6 hover:text-terracotta transition">SomDecor</a>
+                    <p class="text-cream/70 leading-relaxed mb-6 max-w-sm">Curated home decor for those who appreciate beauty in every detail. Transform your space into a sanctuary.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-cream/10 flex items-center justify-center hover:bg-terracotta transition">𝕏</a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-cream/10 flex items-center justify-center hover:bg-terracotta transition">📷</a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-cream/10 flex items-center justify-center hover:bg-terracotta transition">in</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-display text-lg font-semibold text-cream mb-6">Shop</h4>
+                    <ul class="space-y-3 text-cream/70"><li><a href="products.html" class="hover:text-terracotta transition">All Products</a></li><li><a href="products.html?category=lighting" class="hover:text-terracotta transition">Lighting</a></li><li><a href="products.html?category=furniture" class="hover:text-terracotta transition">Furniture</a></li><li><a href="products.html?category=decor" class="hover:text-terracotta transition">Decor</a></li></ul>
+                </div>
+                <div>
+                    <h4 class="font-display text-lg font-semibold text-cream mb-6">Company</h4>
+                    <ul class="space-y-3 text-cream/70"><li><a href="about.html" class="hover:text-terracotta transition">About Us</a></li><li><a href="contact.html" class="hover:text-terracotta transition">Contact</a></li></ul>
+                </div>
+                <div>
+                    <h4 class="font-display text-lg font-semibold text-cream mb-6">Support</h4>
+                    <ul class="space-y-3 text-cream/70"><li><a href="contact.html" class="hover:text-terracotta transition">Help</a></li><li><a href="#" class="hover:text-terracotta transition">Shipping</a></li><li><a href="#" class="hover:text-terracotta transition">Returns</a></li></ul>
+                </div>
+            </div>
+            <div class="border-t border-cream/10 mt-16 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-cream/50 text-sm">© 2026 SomDecor Home. All rights reserved.</p>
+                <div class="flex gap-6 text-sm"><a href="#" class="text-cream/50 hover:text-cream transition">Privacy</a><a href="#" class="text-cream/50 hover:text-cream transition">Terms</a></div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Load banners and testimonials from API
+        (async function() {
+            try {
+                const base = window.API_BASE || '';
+                const [bannersRes, testimonialsRes] = await Promise.all([
+                    fetch(base + '/api/banners?active=true'),
+                    fetch(base + '/api/testimonials?active=true')
+                ]);
+                if (bannersRes.ok) {
+                    const banners = await bannersRes.json();
+                    if (banners.length > 0) {
+                        const gradients = { walnut: 'from-walnut/90 via-walnut/60', charcoal: 'from-charcoal/90 via-charcoal/50', terracotta: 'from-terracotta/90 via-terracotta/60' };
+                        const getBannerImg = (img) => img?.startsWith('http') ? img : (base + (img || ''));
+                        const html = banners.map((b, i) => `
+                            <div class="promo-slide ${i === 0 ? 'active' : ''}" data-promo="${i}">
+                                <div class="relative min-h-[320px] md:min-h-[400px] flex items-center">
+                                    <img src="${getBannerImg(b.image)}" alt="${b.title}" class="absolute inset-0 w-full h-full object-cover">
+                                    <div class="absolute inset-0 bg-gradient-to-r ${gradients[b.gradient] || gradients.walnut} to-transparent"></div>
+                                    <div class="relative z-10 p-8 md:p-16 max-w-2xl">
+                                        ${b.badge ? `<span class="inline-block px-4 py-1 rounded-full bg-terracotta text-cream text-sm font-semibold mb-4">${b.badge}</span>` : ''}
+                                        <h3 class="font-display text-4xl md:text-6xl font-bold text-cream mb-4">${b.title}</h3>
+                                        <p class="text-cream/90 text-lg mb-6">${b.subtitle || ''}</p>
+                                        <a href="${b.buttonLink}" class="inline-flex items-center px-8 py-4 bg-terracotta text-cream font-semibold rounded-full hover:bg-terracotta/90 transition shadow-lg">${b.buttonText} <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('');
+                        document.getElementById('promo-slides-container').innerHTML = html;
+                        const dotsContainer = document.getElementById('promo-dots');
+                        if (dotsContainer) {
+                            dotsContainer.innerHTML = banners.map((_, i) => `<button class="promo-dot w-2.5 h-2.5 rounded-full bg-white/40 transition ${i === 0 ? 'active' : ''}" data-promo="${i}"></button>`).join('');
+                        }
+                    }
+                }
+                if (testimonialsRes.ok) {
+                    const testimonials = await testimonialsRes.json();
+                    if (testimonials.length > 0) {
+                        const sorted = [...testimonials].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+                        const CARDS_PER_VIEW = window.innerWidth < 768 ? 1 : (window.innerWidth < 1024 ? 2 : 3);
+                        const cardHtml = (t) => `
+                            <div class="testimonial-card flex-1 min-w-0 ${t.featured ? 'testimonial-featured' : ''} group p-8 rounded-2xl ${t.featured ? 'bg-walnut text-cream border-2 border-terracotta/30' : 'bg-white border border-walnut/10'} shadow-lg hover:shadow-xl transition-all duration-500 hover:-translate-y-2">
+                                <div class="relative">
+                                    ${t.featured ? '<span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-terracotta/30 text-cream/90 text-xs font-medium">Featured</span>' : ''}
+                                    <svg class="absolute -top-2 -left-1 w-12 h-12 ${t.featured ? 'text-cream/20' : 'text-terracotta/20'}" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.998 3.638-3.998 5.849h3.983v10h-9.981z"/></svg>
+                                    <div class="flex gap-1 mb-6 mt-4">${'<span class="text-terracotta text-lg">★</span>'.repeat(Math.floor(t.rating || 5))}</div>
+                                    <p class="${t.featured ? 'text-cream/90' : 'text-walnut/80'} text-lg leading-relaxed mb-8 relative z-10">"${t.review}"</p>
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-14 h-14 rounded-full flex items-center justify-center font-display text-xl font-semibold group-hover:scale-110 transition-transform duration-300 ${t.featured ? 'bg-terracotta/40 text-cream border-2 border-terracotta/50' : (t.avatarColor === 'terracotta' ? 'bg-terracotta/30 text-terracotta border-2 border-terracotta/30' : 'bg-sage/30 text-sage border-2 border-sage/30')}">${t.initial}</div>
+                                        <div>
+                                            <p class="font-semibold ${t.featured ? 'text-cream' : 'text-walnut'} text-lg">${t.name}</p>
+                                            <p class="${t.featured ? 'text-cream/70' : 'text-walnut/60'} text-sm flex items-center gap-1"><svg class="w-4 h-4 text-${t.featured ? 'terracotta' : 'sage'}" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>Verified Buyer</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        const slides = [];
+                        const totalSlides = Math.ceil(sorted.length / CARDS_PER_VIEW);
+                        const slideWidthPct = totalSlides > 0 ? 100 / totalSlides : 100;
+                        for (let i = 0; i < sorted.length; i += CARDS_PER_VIEW) {
+                            const chunk = sorted.slice(i, i + CARDS_PER_VIEW);
+                            slides.push(`<div class="testimonial-slide-page flex-shrink-0 flex gap-8" style="width: ${slideWidthPct}%">${chunk.map(cardHtml).join('')}</div>`);
+                        }
+                        const html = slides.join('');
+                        const track = document.getElementById('testimonials-track');
+                        const slider = document.getElementById('testimonials-slider');
+                        if (track && slider) {
+                            track.innerHTML = html;
+                            track.style.width = totalSlides > 1 ? `${totalSlides * 100}%` : '100%';
+                            const dotsContainer = document.getElementById('testimonials-dots');
+                            if (dotsContainer && totalSlides > 1) {
+                                dotsContainer.innerHTML = Array.from({ length: totalSlides }, (_, i) => 
+                                    `<button class="testimonial-dot w-2.5 h-2.5 rounded-full transition ${i === 0 ? 'bg-terracotta scale-125' : 'bg-walnut/30 hover:bg-walnut/50'}" data-slide="${i}"></button>`
+                                ).join('');
+                            }
+                            let testimonialCurrent = 0;
+                            function showTestimonialSlide(i) {
+                                testimonialCurrent = Math.max(0, Math.min(i, totalSlides - 1));
+                                const offset = totalSlides > 1 ? (100 / totalSlides) * testimonialCurrent : 0;
+                                track.style.transform = `translateX(-${offset}%)`;
+                                document.querySelectorAll('.testimonial-dot').forEach((d, j) => {
+                                    d.classList.toggle('bg-terracotta', j === testimonialCurrent);
+                                    d.classList.toggle('scale-125', j === testimonialCurrent);
+                                    d.classList.toggle('bg-walnut/30', j !== testimonialCurrent);
+                                });
+                            }
+                            document.getElementById('testimonials-prev')?.addEventListener('click', () => showTestimonialSlide(testimonialCurrent - 1));
+                            document.getElementById('testimonials-next')?.addEventListener('click', () => showTestimonialSlide(testimonialCurrent + 1));
+                            dotsContainer?.addEventListener('click', (e) => { const d = e.target.closest('.testimonial-dot'); if (d) showTestimonialSlide(parseInt(d.dataset.slide) || 0); });
+                            setInterval(() => { if (totalSlides > 1) showTestimonialSlide((testimonialCurrent + 1) % totalSlides); }, 6000);
+                        }
+                    }
+                }
+            } catch (e) { console.warn('API load failed:', e); }
+        })();
+    </script>
+    <script>
+        // Hero Slider
+        let heroCurrentSlide = 0;
+        const heroSlides = document.querySelectorAll('.hero-slide');
+        const heroDots = document.querySelectorAll('.hero-dot');
+        const totalSlides = heroSlides.length;
+
+        function showHeroSlide(index) {
+            heroCurrentSlide = (index + totalSlides) % totalSlides;
+            heroSlides.forEach((s, i) => s.classList.toggle('active', i === heroCurrentSlide));
+            heroDots.forEach((d, i) => d.classList.toggle('active', i === heroCurrentSlide));
+        }
+
+        function nextHeroSlide() { showHeroSlide(heroCurrentSlide + 1); }
+        function prevHeroSlide() { showHeroSlide(heroCurrentSlide - 1); }
+
+        document.getElementById('hero-next')?.addEventListener('click', nextHeroSlide);
+        document.getElementById('hero-prev')?.addEventListener('click', prevHeroSlide);
+        heroDots.forEach((d, i) => d.addEventListener('click', () => showHeroSlide(i)));
+
+        let heroInterval = setInterval(nextHeroSlide, 6000);
+
+        document.getElementById('hero-slider')?.addEventListener('mouseenter', () => clearInterval(heroInterval));
+        document.getElementById('hero-slider')?.addEventListener('mouseleave', () => { heroInterval = setInterval(nextHeroSlide, 6000); });
+
+        // Promo Banner Slider
+        let promoCurrent = 0;
+        function showPromo(i) {
+            const promoSides = document.querySelectorAll('.promo-slide');
+            const promoDots = document.querySelectorAll('.promo-dot');
+            if (!promoSides.length) return;
+            promoCurrent = (i + promoSides.length) % promoSides.length;
+            promoSides.forEach((s, j) => s.classList.toggle('active', j === promoCurrent));
+            promoDots.forEach((d, j) => d.classList.toggle('active', j === promoCurrent));
+        }
+        document.getElementById('promo-prev')?.addEventListener('click', () => showPromo(promoCurrent - 1));
+        document.getElementById('promo-next')?.addEventListener('click', () => showPromo(promoCurrent + 1));
+        document.getElementById('promo-dots')?.addEventListener('click', (e) => {
+            const dot = e.target.closest('.promo-dot');
+            if (dot) showPromo(parseInt(dot.dataset.promo) || 0);
+        });
+        setInterval(() => { const s = document.querySelectorAll('.promo-slide'); if (s.length) showPromo((promoCurrent + 1) % s.length); }, 5000);
+
+        // Reveal on scroll
+        const revealOnScroll = () => document.querySelectorAll('.reveal').forEach(el => { if (el.getBoundingClientRect().top < window.innerHeight - 100) el.classList.add('active'); });
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        // Navbar scroll effect
+        const nav = document.getElementById('main-nav');
+        window.addEventListener('scroll', () => { if (nav) nav.classList.toggle('scrolled', window.scrollY > 50); });
+    </script>
+</body>
+</html>

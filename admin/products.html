@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | Admin - SomDecor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config={theme:{extend:{colors:{cream:'#F5F0E8',terracotta:'#C17F59',sage:'#8B9A7D',walnut:'#5C4033',charcoal:'#2C2C2C'}}}}</script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+    <link href="admin.css" rel="stylesheet">
+    <script src="../js/config.js"></script>
+    <script src="admin-nav.js"></script>
+</head>
+<body class="min-h-screen bg-cream text-walnut" style="font-family:'DM Sans',sans-serif">
+    <div class="flex min-h-screen">
+        <aside class="admin-sidebar w-64 text-cream p-6 flex flex-col">
+            <h1 class="logo text-2xl font-semibold mb-8">SomDecor Admin</h1>
+            <nav id="admin-nav" class="admin-nav space-y-1"><!-- Dynamic nav by admin-nav.js --></nav>
+            <div class="mt-auto pt-8 border-t border-cream/20 space-y-2">
+                <a href="../index.html" target="_blank" class="flex items-center gap-2 text-cream/70 hover:text-cream text-sm transition">View Site →</a>
+                <button onclick="logout()" class="flex items-center gap-2 text-cream/70 hover:text-cream text-sm transition">Logout</button>
+            </div>
+        </aside>
+        <main class="flex-1 p-8 overflow-auto">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex justify-between items-center mb-8">
+                    <div>
+                        <h2 class="text-3xl font-bold text-walnut">Products</h2>
+                        <p class="text-walnut/60 mt-1">Manage your product catalog</p>
+                    </div>
+                    <button onclick="openModal()" class="px-6 py-3 bg-walnut text-cream font-medium rounded-xl hover:bg-charcoal transition shadow-sm hover:shadow-md flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+                        Add Product
+                    </button>
+                </div>
+                <div id="products-list" class="bg-white rounded-2xl shadow-sm border border-walnut/5 overflow-hidden"></div>
+            </div>
+        </main>
+    </div>
+
+    <div id="modal" class="fixed inset-0 bg-charcoal/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="p-8">
+                <h3 id="modal-title" class="text-xl font-semibold text-walnut mb-6 pb-4 border-b border-walnut/10">Add Product</h3>
+                <form id="product-form" class="space-y-5" enctype="multipart/form-data">
+                    <input type="hidden" id="product-id">
+                    <input type="hidden" id="current-image" value="">
+                    <div class="grid grid-cols-2 gap-5">
+                        <div><label class="block text-sm font-medium text-walnut mb-2">Name</label><input type="text" id="name" name="name" required class="input-field w-full px-4 py-3 rounded-xl border border-walnut/20" placeholder="Product name"></div>
+                        <div><label class="block text-sm font-medium text-walnut mb-2">Price</label><input type="number" id="price" name="price" step="0.01" required class="input-field w-full px-4 py-3 rounded-xl border border-walnut/20" placeholder="0.00"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-5">
+                        <div><label class="block text-sm font-medium text-walnut mb-2">Category</label><select id="category" name="category" class="input-field w-full px-4 py-3 rounded-xl border border-walnut/20"><option value="lighting">Lighting</option><option value="furniture">Furniture</option><option value="decor">Decor</option></select></div>
+                        <div><label class="block text-sm font-medium text-walnut mb-2">Color</label><input type="text" id="color" name="color" class="input-field w-full px-4 py-3 rounded-xl border border-walnut/20" placeholder="cream, brown, etc"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-5">
+                        <div><label class="block text-sm font-medium text-walnut mb-2">Size</label><select id="size" name="size" class="input-field w-full px-4 py-3 rounded-xl border border-walnut/20"><option value="small">Small</option><option value="medium" selected>Medium</option><option value="large">Large</option></select></div>
+                        <div><label class="block text-sm font-medium text-walnut mb-2">Material</label><input type="text" id="material" name="material" class="input-field w-full px-4 py-3 rounded-xl border border-walnut/20"></div>
+                    </div>
+                    <div><label class="block text-sm font-medium text-walnut mb-2">Image</label>
+                        <div class="border-2 border-dashed border-walnut/20 rounded-xl p-4 hover:border-terracotta/40 transition">
+                            <input type="file" id="imageFile" name="imageFile" accept="image/*" class="text-sm text-walnut/80">
+                        </div>
+                        <p id="image-hint" class="text-xs text-walnut/50 mt-2">Optional. When editing, leave empty to keep current.</p>
+                        <div id="image-preview" class="hidden mt-3"><img id="preview-img" src="" alt="Preview" class="w-24 h-24 rounded-xl object-cover border-2 border-walnut/10"></div>
+                    </div>
+                    <div><label class="block text-sm font-medium text-walnut mb-2">Description</label><textarea id="description" name="description" rows="3" class="input-field w-full px-4 py-3 rounded-xl border border-walnut/20 resize-none"></textarea></div>
+                    <div class="grid grid-cols-2 gap-5">
+                        <div><label class="block text-sm font-medium text-walnut mb-2">Rating</label><input type="number" id="rating" name="rating" step="0.1" value="4.5" class="input-field w-full px-4 py-3 rounded-xl border border-walnut/20"></div>
+                        <div class="flex items-end pb-1"><label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="featured" name="featured" class="w-4 h-4 rounded border-walnut/30 text-terracotta focus:ring-terracotta/50"><span class="text-walnut/80">Featured product</span></label></div>
+                    </div>
+                    <div class="flex gap-3 pt-2">
+                        <button type="submit" class="px-6 py-3 bg-walnut text-cream font-medium rounded-xl hover:bg-charcoal transition">Save</button>
+                        <button type="button" onclick="closeModal()" class="px-6 py-3 border border-walnut/30 rounded-xl hover:bg-walnut/5 transition">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script>
+        const BASE = window.API_BASE || '';
+        const API = BASE + '/api';
+        const fetchOpts = { credentials: 'include' };
+        function getLoginUrl() { return BASE + '/admin/login.html'; }
+        function handle401(res) { if (res.status === 401) { window.location.href = getLoginUrl(); return true; } return false; }
+        async function logout() { await fetch(BASE + '/api/auth/logout', { method: 'POST', credentials: 'include' }); window.location.href = getLoginUrl(); }
+        async function fetchProducts() {
+            const res = await fetch(`${API}/products`, fetchOpts);
+            return res.json();
+        }
+        function getImgUrl(img) { return img?.startsWith('http') ? img : (BASE + (img || '')); }
+        function renderProducts(products) {
+            const html = products.length ? products.map(p => `
+                <div class="flex items-center gap-5 p-5 border-b border-walnut/5 hover:bg-cream/30 transition admin-card-hover">
+                    <img src="${getImgUrl(p.image)}" class="w-20 h-20 rounded-xl object-cover border border-walnut/5 shadow-sm" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22%3E%3Crect fill=%22%23eee%22 width=%22100%22 height=%22100%22/%3E%3C/svg%3E'">
+                    <div class="flex-1 min-w-0">
+                        <p class="font-semibold text-walnut text-lg">${p.name}</p>
+                        <p class="text-sm text-walnut/60 mt-0.5">$${p.price} • ${p.category}</p>
+                        ${p.featured ? '<span class="inline-block mt-2 px-2 py-0.5 bg-terracotta/20 text-terracotta text-xs font-medium rounded-lg">Featured</span>' : ''}
+                    </div>
+                    <div class="flex gap-2 flex-shrink-0">
+                        <button onclick="editProduct('${p._id}')" class="px-4 py-2 text-sm bg-sage/20 text-sage rounded-lg hover:bg-sage/30 transition font-medium">Edit</button>
+                        <button onclick="deleteProduct('${p._id}')" class="px-4 py-2 text-sm bg-red-50 text-red-600 rounded-lg hover:bg-red-100 transition font-medium">Delete</button>
+                    </div>
+                </div>
+            `).join('') : '<div class="p-16 text-center"><div class="w-16 h-16 rounded-2xl bg-walnut/10 flex items-center justify-center mx-auto mb-4"><svg class="w-8 h-8 text-walnut/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8 4-8-4m0 0l8-4 8 4m0 6l-8 4-8-4m0 0l8-4 8 4"/></svg></div><p class="text-walnut/60 font-medium">No products yet</p><p class="text-sm text-walnut/50 mt-1">Add your first product to get started</p><button onclick="openModal()" class="mt-4 px-5 py-2 bg-terracotta/20 text-terracotta rounded-xl hover:bg-terracotta/30 transition text-sm font-medium">Add Product</button></div>';
+            document.getElementById('products-list').innerHTML = html;
+        }
+        async function loadProducts() {
+            const products = await fetchProducts();
+            renderProducts(products);
+        }
+        function openModal(product = null) {
+            document.getElementById('modal').classList.remove('hidden');
+            document.getElementById('modal').classList.add('flex');
+            document.getElementById('modal-title').textContent = product ? 'Edit Product' : 'Add Product';
+            document.getElementById('product-id').value = product?._id || '';
+            document.getElementById('imageFile').value = '';
+            document.getElementById('current-image').value = product?.image || '';
+            document.getElementById('image-preview').classList.add('hidden');
+            if (product) {
+                document.getElementById('name').value = product.name;
+                document.getElementById('price').value = product.price;
+                document.getElementById('category').value = product.category;
+                document.getElementById('color').value = product.color || '';
+                document.getElementById('size').value = product.size || 'medium';
+                document.getElementById('material').value = product.material || '';
+                document.getElementById('description').value = product.description || '';
+                document.getElementById('rating').value = product.rating || 4.5;
+                document.getElementById('featured').checked = product.featured || false;
+                if (product.image) {
+                    const prev = document.getElementById('image-preview');
+                    document.getElementById('preview-img').src = product.image.startsWith('http') ? product.image : (BASE + product.image);
+                    prev.classList.remove('hidden');
+                }
+            } else {
+                document.getElementById('product-form').reset();
+                document.getElementById('rating').value = 4.5;
+            }
+        }
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+            document.getElementById('modal').classList.remove('flex');
+        }
+        async function editProduct(id) {
+            const res = await fetch(`${API}/products/${id}`, fetchOpts);
+            if (handle401(res)) return;
+            const product = await res.json();
+            openModal(product);
+        }
+        async function deleteProduct(id) {
+            if (!confirm('Delete this product?')) return;
+            const res = await fetch(`${API}/products/${id}`, { method: 'DELETE', ...fetchOpts });
+            if (handle401(res)) return;
+            loadProducts();
+        }
+        document.getElementById('imageFile').addEventListener('change', function() {
+            const prev = document.getElementById('image-preview');
+            if (this.files?.[0]) {
+                document.getElementById('preview-img').src = URL.createObjectURL(this.files[0]);
+                prev.classList.remove('hidden');
+            } else prev.classList.add('hidden');
+        });
+        document.getElementById('product-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('product-id').value;
+            const file = document.getElementById('imageFile').files?.[0];
+            const data = {
+                name: document.getElementById('name').value.trim(),
+                price: parseFloat(document.getElementById('price').value) || 0,
+                category: document.getElementById('category').value,
+                color: document.getElementById('color').value.trim(),
+                size: document.getElementById('size').value,
+                material: document.getElementById('material').value.trim(),
+                description: document.getElementById('description').value.trim(),
+                rating: parseFloat(document.getElementById('rating').value) || 4.5,
+                featured: document.getElementById('featured').checked
+            };
+            let res;
+            if (file) {
+                const fd = new FormData();
+                fd.append('imageFile', file);
+                fd.append('name', data.name);
+                fd.append('price', data.price);
+                fd.append('category', data.category);
+                fd.append('color', data.color);
+                fd.append('size', data.size);
+                fd.append('material', data.material);
+                fd.append('description', data.description);
+                fd.append('rating', data.rating);
+                fd.append('featured', data.featured ? 'on' : '');
+                const opts = { method: id ? 'PUT' : 'POST', body: fd, credentials: 'include' };
+                res = id ? await fetch(`${API}/products/${id}`, opts) : await fetch(`${API}/products`, opts);
+            } else {
+                data.image = id ? document.getElementById('current-image').value : '';
+                const opts = { method: id ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), credentials: 'include' };
+                res = id ? await fetch(`${API}/products/${id}`, opts) : await fetch(`${API}/products`, opts);
+            }
+            if (handle401(res)) return;
+            const result = await res.json().catch(() => ({}));
+            if (!res.ok) { alert(result.error || 'Failed: ' + res.status); return; }
+            closeModal();
+            loadProducts();
+        });
+        loadProducts();
+    </script>
+</body>
+</html>

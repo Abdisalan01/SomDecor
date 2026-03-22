@@ -1,0 +1,64 @@
+/* SomDecor Admin - Professional Design */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
+
+body { font-family: 'DM Sans', sans-serif; }
+
+/* Sidebar gradient */
+.admin-sidebar {
+  background: linear-gradient(180deg, #5C4033 0%, #4a3328 100%);
+  box-shadow: 4px 0 24px rgba(0,0,0,0.12);
+}
+
+.admin-sidebar .logo {
+  font-family: 'Playfair Display', serif;
+}
+
+/* Form focus states */
+.input-field:focus {
+  box-shadow: 0 0 0 3px rgba(193, 127, 89, 0.2);
+  border-color: #C17F59;
+  outline: none;
+}
+
+/* Modal backdrop */
+.admin-modal-overlay {
+  backdrop-filter: blur(4px);
+}
+
+/* Smooth transitions */
+.admin-card-hover {
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.admin-card-hover:hover {
+  box-shadow: 0 12px 40px rgba(92, 64, 51, 0.08);
+}
+
+/* Admin Responsive */
+@media (max-width: 768px) {
+  .admin-sidebar {
+    position: fixed;
+    left: -100%;
+    top: 0;
+    bottom: 0;
+    z-index: 50;
+    transition: left 0.3s ease;
+    width: 280px;
+    max-width: 85vw;
+  }
+  body.admin-menu-open .admin-sidebar { left: 0; }
+  .admin-menu-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 40;
+  }
+  body.admin-menu-open .admin-menu-overlay { display: block; }
+  main.flex-1 { padding: 1rem; padding-top: 4rem; }
+}
+
+@media (max-width: 640px) {
+  .admin-table-wrapper, .overflow-x-auto { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .admin-table-wrapper table, .overflow-x-auto table { min-width: 500px; }
+}

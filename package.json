@@ -1,0 +1,9 @@
+{
+  "name": "somdecor",
+  "version": "1.0.0",
+  "description": "SomDecor - Full stack with MongoDB + Express",
+  "scripts": {
+    "start": "cd backend && node server.js",
+    "seed": "cd backend && node seed.js"
+  }
+}

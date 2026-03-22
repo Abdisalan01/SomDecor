@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | SomDecor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../js/config.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#F5F0E8',
+                        terracotta: '#C17F59',
+                        sage: '#8B9A7D',
+                        walnut: '#5C4033',
+                        charcoal: '#2C2C2C',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+    <link href="admin.css" rel="stylesheet">
+    <script src="admin-nav.js"></script>
+</head>
+<body class="min-h-screen bg-cream" style="font-family: 'DM Sans', sans-serif;">
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar w-64 text-cream p-6 flex flex-col">
+            <h1 class="logo text-2xl font-semibold mb-8">SomDecor Admin</h1>
+            <nav id="admin-nav" class="admin-nav space-y-1"><!-- Dynamic nav by admin-nav.js --></nav>
+            <div class="mt-auto pt-8 border-t border-cream/20">
+                <a href="../index.html" target="_blank" class="flex items-center gap-2 text-cream/70 hover:text-cream text-sm">View Site →</a>
+                <button id="logout-btn" class="flex items-center gap-2 mt-3 text-cream/70 hover:text-cream text-sm">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="flex-1 p-8 overflow-auto">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-2xl sm:text-3xl font-semibold text-walnut mb-2">Dashboard</h2>
+                <p class="text-walnut/70 mb-8">Overview of your store sales and performance</p>
+
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-walnut/5 hover:shadow-xl transition-all duration-300">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-walnut/60 text-sm font-medium">Today</span>
+                            <div class="w-10 h-10 rounded-xl bg-terracotta/20 flex items-center justify-center">
+                                <svg class="w-5 h-5 text-terracotta" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                        </div>
+                        <p id="stat-today" class="text-2xl font-bold text-walnut">$0.00</p>
+                        <p class="text-sm text-walnut/60 mt-1"><span id="stat-today-count">0</span> orders</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-walnut/5 hover:shadow-xl transition-all duration-300">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-walnut/60 text-sm font-medium">This Month</span>
+                            <div class="w-10 h-10 rounded-xl bg-sage/20 flex items-center justify-center">
+                                <svg class="w-5 h-5 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            </div>
+                        </div>
+                        <p id="stat-month" class="text-2xl font-bold text-walnut">$0.00</p>
+                        <p class="text-sm text-walnut/60 mt-1"><span id="stat-month-count">0</span> orders</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-walnut/5 hover:shadow-xl transition-all duration-300">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-walnut/60 text-sm font-medium">Last Month</span>
+                            <div class="w-10 h-10 rounded-xl bg-walnut/20 flex items-center justify-center">
+                                <svg class="w-5 h-5 text-walnut" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                            </div>
+                        </div>
+                        <p id="stat-last-month" class="text-2xl font-bold text-walnut">$0.00</p>
+                        <p class="text-sm text-walnut/60 mt-1"><span id="stat-last-month-count">0</span> orders</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-walnut/5 hover:shadow-xl transition-all duration-300">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-walnut/60 text-sm font-medium">This Year</span>
+                            <div class="w-10 h-10 rounded-xl bg-terracotta/20 flex items-center justify-center">
+                                <svg class="w-5 h-5 text-terracotta" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                            </div>
+                        </div>
+                        <p id="stat-year" class="text-2xl font-bold text-walnut">$0.00</p>
+                        <p class="text-sm text-walnut/60 mt-1"><span id="stat-year-count">0</span> orders</p>
+                    </div>
+                </div>
+
+                <!-- Chart -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-10">
+                    <div class="lg:col-span-2 bg-white rounded-2xl p-6 shadow-sm border border-walnut/5">
+                        <h3 class="text-lg font-semibold text-walnut mb-6">Sales This Year</h3>
+                        <div class="h-64">
+                            <canvas id="salesChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-walnut/5">
+                        <h3 class="text-lg font-semibold text-walnut mb-6">Quick Actions</h3>
+                        <div class="space-y-3">
+                            <a href="products.html" class="flex items-center gap-3 p-4 rounded-xl bg-cream/50 hover:bg-terracotta/10 transition">
+                                <div class="w-10 h-10 rounded-lg bg-terracotta/20 flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-terracotta" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-walnut">Add Product</p>
+                                    <p class="text-sm text-walnut/60">Add new item to catalog</p>
+                                </div>
+                            </a>
+                            <a href="banners.html" class="flex items-center gap-3 p-4 rounded-xl bg-cream/50 hover:bg-terracotta/10 transition">
+                                <div class="w-10 h-10 rounded-lg bg-sage/20 flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14"/></svg>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-walnut">Manage Banners</p>
+                                    <p class="text-sm text-walnut/60">Add promo banners</p>
+                                </div>
+                            </a>
+                            <a href="testimonials.html" class="flex items-center gap-3 p-4 rounded-xl bg-cream/50 hover:bg-terracotta/10 transition">
+                                <div class="w-10 h-10 rounded-lg bg-walnut/20 flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-walnut" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-walnut">Customer Reviews</p>
+                                    <p class="text-sm text-walnut/60">Manage testimonials</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const API = (window.API_BASE || '') + '/api';
+        const fetchOpts = { credentials: 'include' };
+        let salesChart = null;
+
+        async function loadStats() {
+            try {
+                const res = await fetch(`${API}/orders/stats`, fetchOpts);
+                if (!res.ok) throw new Error('Failed to load');
+                const data = await res.json();
+                document.getElementById('stat-today').textContent = '$' + (data.today?.total || 0).toFixed(2);
+                document.getElementById('stat-today-count').textContent = data.today?.count || 0;
+                document.getElementById('stat-month').textContent = '$' + (data.thisMonth?.total || 0).toFixed(2);
+                document.getElementById('stat-month-count').textContent = data.thisMonth?.count || 0;
+                document.getElementById('stat-last-month').textContent = '$' + (data.lastMonth?.total || 0).toFixed(2);
+                document.getElementById('stat-last-month-count').textContent = data.lastMonth?.count || 0;
+                document.getElementById('stat-year').textContent = '$' + (data.thisYear?.total || 0).toFixed(2);
+                document.getElementById('stat-year-count').textContent = data.thisYear?.count || 0;
+                renderChart(data.chartData || []);
+            } catch (err) {
+                document.getElementById('stat-today').textContent = '$0.00';
+                document.getElementById('stat-month').textContent = '$0.00';
+                document.getElementById('stat-last-month').textContent = '$0.00';
+                document.getElementById('stat-year').textContent = '$0.00';
+                renderChart([]);
+            }
+        }
+
+        function renderChart(chartData) {
+            const ctx = document.getElementById('salesChart');
+            if (!ctx) return;
+            if (salesChart) salesChart.destroy();
+            const labels = chartData.map(d => d.month);
+            const values = chartData.map(d => d.total);
+            salesChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels.length ? labels : ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+                    datasets: [{
+                        label: 'Sales ($)',
+                        data: values.length ? values : [0,0,0,0,0,0,0,0,0,0,0,0],
+                        backgroundColor: 'rgba(193, 127, 89, 0.3)',
+                        borderColor: '#C17F59',
+                        borderWidth: 2,
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: 'rgba(92,64,51,0.08)' }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        loadStats();
+        setInterval(loadStats, 60000);
+
+        document.getElementById('logout-btn').addEventListener('click', async () => {
+            await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
+            window.location.href = '/admin/login.html';
+        });
+    </script>
+</body>
+</html>

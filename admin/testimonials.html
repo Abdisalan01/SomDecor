@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimonials | Admin - SomDecor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config={theme:{extend:{colors:{cream:'#F5F0E8',terracotta:'#C17F59',sage:'#8B9A7D',walnut:'#5C4033',charcoal:'#2C2C2C'}}}}</script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+    <link href="admin.css" rel="stylesheet">
+    <script src="../js/config.js"></script>
+    <script src="admin-nav.js"></script>
+</head>
+<body class="min-h-screen bg-cream text-walnut" style="font-family:'DM Sans',sans-serif">
+    <div class="flex min-h-screen">
+        <aside class="admin-sidebar w-64 text-cream p-6 flex flex-col">
+            <h1 class="logo text-2xl font-semibold mb-8">SomDecor Admin</h1>
+            <nav id="admin-nav" class="admin-nav space-y-1"><!-- Dynamic nav by admin-nav.js --></nav>
+            <div class="mt-auto pt-8 border-t border-cream/20 space-y-2">
+                <a href="../index.html" target="_blank" class="flex items-center gap-2 text-cream/70 hover:text-cream text-sm transition">View Site →</a>
+                <button onclick="logout()" class="flex items-center gap-2 text-cream/70 hover:text-cream text-sm transition">Logout</button>
+            </div>
+        </aside>
+        <main class="flex-1 p-8 overflow-auto">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex justify-between items-center mb-8">
+                    <div>
+                        <h2 class="text-3xl font-bold text-walnut">Testimonials</h2>
+                        <p class="text-walnut/60 mt-1">Manage customer reviews and feedback</p>
+                    </div>
+                    <button onclick="openModal()" class="px-6 py-3 bg-walnut text-cream font-medium rounded-xl hover:bg-charcoal transition shadow-sm hover:shadow-md flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+                        Add Testimonial
+                    </button>
+                </div>
+                <div id="testimonials-list" class="space-y-4"></div>
+            </div>
+        </main>
+    </div>
+
+    <div id="modal" class="fixed inset-0 bg-charcoal/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="p-8">
+                <h3 id="modal-title" class="text-xl font-semibold text-walnut mb-6 pb-4 border-b border-walnut/10">Add Testimonial</h3>
+                <form id="testimonial-form" class="space-y-5">
+                    <input type="hidden" id="testimonial-id">
+                    <div class="grid grid-cols-2 gap-5">
+                        <div><label class="block text-sm font-medium text-walnut mb-2">Name</label><input type="text" id="name" required class="input-field w-full px-4 py-3 rounded-xl border border-walnut/20" placeholder="Sarah M."></div>
+                        <div><label class="block text-sm font-medium text-walnut mb-2">Initial (avatar)</label><input type="text" id="initial" maxlength="1" required class="input-field w-full px-4 py-3 rounded-xl border border-walnut/20 text-center text-lg font-semibold" placeholder="S"></div>
+                    </div>
+                    <div><label class="block text-sm font-medium text-walnut mb-2">Review</label><textarea id="review" rows="4" required class="input-field w-full px-4 py-3 rounded-xl border border-walnut/20 resize-none" placeholder="Customer's feedback..."></textarea></div>
+                    <div class="grid grid-cols-2 gap-5">
+                        <div><label class="block text-sm font-medium text-walnut mb-2">Rating (1-5)</label><input type="number" id="rating" min="1" max="5" step="0.1" value="5" class="input-field w-full px-4 py-3 rounded-xl border border-walnut/20"></div>
+                        <div><label class="block text-sm font-medium text-walnut mb-2">Avatar Color</label><select id="avatarColor" class="input-field w-full px-4 py-3 rounded-xl border border-walnut/20"><option value="sage">Sage</option><option value="terracotta">Terracotta</option></select></div>
+                    </div>
+                    <div class="space-y-4">
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="featured" class="w-4 h-4 rounded border-walnut/30 text-terracotta focus:ring-terracotta/50"><span class="text-walnut/80">Featured (center card)</span></label>
+                        <div><label class="block text-sm font-medium text-walnut mb-2">Order</label><input type="number" id="order" value="0" class="input-field w-full px-4 py-3 rounded-xl border border-walnut/20"></div>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="active" checked class="w-4 h-4 rounded border-walnut/30 text-terracotta focus:ring-terracotta/50"><span class="text-walnut/80">Active</span></label>
+                    </div>
+                    <div class="flex gap-3 pt-2">
+                        <button type="submit" class="px-6 py-3 bg-walnut text-cream font-medium rounded-xl hover:bg-charcoal transition">Save</button>
+                        <button type="button" onclick="closeModal()" class="px-6 py-3 border border-walnut/30 rounded-xl hover:bg-walnut/5 transition">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script>
+        const BASE = window.API_BASE || '';
+        const API = BASE + '/api';
+        const fetchOpts = { credentials: 'include' };
+        function getLoginUrl() { return BASE + '/admin/login.html'; }
+        function handle401(res) { if (res.status === 401) { window.location.href = getLoginUrl(); return true; } return false; }
+        async function logout() { await fetch(BASE + '/api/auth/logout', { method: 'POST', credentials: 'include' }); window.location.href = getLoginUrl(); }
+        async function fetchTestimonials() {
+            const res = await fetch(`${API}/testimonials`, fetchOpts);
+            return res.json();
+        }
+        function renderTestimonials(items) {
+            const html = items.length ? items.map(t => `
+                <div class="p-6 bg-white rounded-2xl border border-walnut/5 shadow-sm hover:shadow-lg transition admin-card-hover">
+                    <div class="flex justify-between items-start gap-5">
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg" style="background:${(t.avatarColor || 'sage')==='terracotta'?'rgba(193,127,89,0.2)':'rgba(139,154,125,0.2)'};color:${(t.avatarColor || 'sage')==='terracotta'?'#C17F59':'#8B9A7D'}">${(t.initial || t.name?.[0] || '?').toUpperCase()}</div>
+                                <p class="font-semibold text-walnut text-lg">${t.name}</p>
+                                ${t.featured ? '<span class="px-2 py-0.5 bg-terracotta/20 text-terracotta text-xs font-medium rounded-lg">Featured</span>' : ''}
+                            </div>
+                            <p class="text-walnut/70 mt-2 leading-relaxed">"${t.review}"</p>
+                            <span class="inline-block mt-3 text-terracotta text-sm">${'★'.repeat(Math.floor(t.rating))}${'☆'.repeat(5-Math.floor(t.rating))} ${t.rating}/5</span>
+                        </div>
+                        <div class="flex gap-2 flex-shrink-0">
+                            <button onclick="editTestimonial('${t._id}')" class="px-4 py-2 text-sm bg-sage/20 text-sage rounded-lg hover:bg-sage/30 transition font-medium">Edit</button>
+                            <button onclick="deleteTestimonial('${t._id}')" class="px-4 py-2 text-sm bg-red-50 text-red-600 rounded-lg hover:bg-red-100 transition font-medium">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('') : '<div class="p-16 text-center bg-white rounded-2xl border-2 border-dashed border-walnut/20"><div class="w-16 h-16 rounded-2xl bg-walnut/10 flex items-center justify-center mx-auto mb-4"><svg class="w-8 h-8 text-walnut/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72"/></svg></div><p class="text-walnut/60 font-medium">No testimonials yet</p><p class="text-sm text-walnut/50 mt-1">Add customer reviews to build trust</p><button onclick="openModal()" class="mt-4 px-5 py-2 bg-terracotta/20 text-terracotta rounded-xl hover:bg-terracotta/30 transition text-sm font-medium">Add Testimonial</button></div>';
+            document.getElementById('testimonials-list').innerHTML = html;
+        }
+        async function loadTestimonials() {
+            const items = await fetchTestimonials();
+            renderTestimonials(items);
+        }
+        function openModal(item = null) {
+            document.getElementById('modal').classList.remove('hidden');
+            document.getElementById('modal').classList.add('flex');
+            document.getElementById('modal-title').textContent = item ? 'Edit Testimonial' : 'Add Testimonial';
+            document.getElementById('testimonial-id').value = item?._id || '';
+            if (item) {
+                document.getElementById('name').value = item.name;
+                document.getElementById('initial').value = item.initial;
+                document.getElementById('review').value = item.review;
+                document.getElementById('rating').value = item.rating || 5;
+                document.getElementById('avatarColor').value = item.avatarColor || 'sage';
+                document.getElementById('featured').checked = item.featured || false;
+                document.getElementById('order').value = item.order || 0;
+                document.getElementById('active').checked = item.active !== false;
+            } else {
+                document.getElementById('testimonial-form').reset();
+                document.getElementById('rating').value = 5;
+                document.getElementById('order').value = 0;
+                document.getElementById('active').checked = true;
+            }
+        }
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+            document.getElementById('modal').classList.remove('flex');
+        }
+        async function editTestimonial(id) {
+            const res = await fetch(`${API}/testimonials/${id}`, fetchOpts);
+            if (handle401(res)) return;
+            openModal(await res.json());
+        }
+        async function deleteTestimonial(id) {
+            if (!confirm('Delete this testimonial?')) return;
+            const res = await fetch(`${API}/testimonials/${id}`, { method: 'DELETE', ...fetchOpts });
+            if (handle401(res)) return;
+            loadTestimonials();
+        }
+        document.getElementById('testimonial-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('testimonial-id').value;
+            const data = {
+                name: document.getElementById('name').value,
+                initial: document.getElementById('initial').value.toUpperCase().slice(0,1),
+                review: document.getElementById('review').value,
+                rating: parseFloat(document.getElementById('rating').value) || 5,
+                avatarColor: document.getElementById('avatarColor').value,
+                featured: document.getElementById('featured').checked,
+                order: parseInt(document.getElementById('order').value) || 0,
+                active: document.getElementById('active').checked
+            };
+            let res;
+            if (id) {
+                res = await fetch(`${API}/testimonials/${id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), ...fetchOpts });
+            } else {
+                res = await fetch(`${API}/testimonials`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), ...fetchOpts });
+            }
+            if (handle401(res)) return;
+            const result = await res.json().catch(() => ({}));
+            if (!res.ok) { alert(result.error || 'Failed'); return; }
+            closeModal();
+            loadTestimonials();
+        });
+        loadTestimonials();
+    </script>
+</body>
+</html>

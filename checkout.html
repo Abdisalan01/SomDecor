@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>document.documentElement.setAttribute('data-theme',localStorage.getItem('somdecor_theme')||'light');</script>
+    <title>Checkout | SomDecor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#F5F0E8',
+                        terracotta: '#C17F59',
+                        sage: '#8B9A7D',
+                        walnut: '#5C4033',
+                        charcoal: '#2C2C2C',
+                    },
+                    fontFamily: {
+                        display: ['Playfair Display', 'serif'],
+                        body: ['DM Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="font-body text-charcoal bg-cream antialiased">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-cream/95 backdrop-blur-md border-b border-walnut/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <div class="flex items-center gap-2">
+                    <button id="menu-toggle" class="md:hidden p-2 -ml-2 rounded-lg hover:bg-walnut/10 transition" aria-label="Menu">
+                        <svg class="w-6 h-6 text-walnut" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                    <a href="index.html" class="font-display text-2xl md:text-3xl font-semibold text-walnut">SomDecor</a>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="index.html" class="text-walnut font-medium hover:text-terracotta transition">Home</a>
+                    <a href="products.html" class="text-walnut font-medium hover:text-terracotta transition">Shop</a>
+                    <a href="about.html" class="text-walnut font-medium hover:text-terracotta transition">About</a>
+                    <a href="contact.html" class="text-walnut font-medium hover:text-terracotta transition">Contact</a>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="theme-toggle" onclick="toggleTheme()" class="p-2 rounded-full hover:bg-walnut/10 transition" aria-label="Toggle theme">
+                        <svg id="theme-sun" class="w-5 h-5 text-walnut" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                        <svg id="theme-moon" class="w-5 h-5 text-walnut hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                    </button>
+                    <a href="cart.html" class="relative p-2 hover:text-terracotta transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-terracotta text-white text-xs w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden border-t border-walnut/10 py-4 px-4">
+            <div class="flex flex-col gap-3">
+                <a href="index.html" class="text-walnut font-medium">Home</a>
+                <a href="products.html" class="text-walnut font-medium">Shop</a>
+                <a href="about.html" class="text-walnut font-medium">About</a>
+                <a href="contact.html" class="text-walnut font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="font-display text-4xl font-semibold text-walnut mb-12">Checkout</h1>
+            
+            <div id="checkout-redirect" class="text-center py-20 hidden">
+                <p class="text-walnut/70 mb-6">Your cart is empty. Add items to checkout.</p>
+                <a href="products.html" class="text-terracotta font-medium hover:underline">Continue Shopping</a>
+            </div>
+
+            <form id="checkout-form" class="space-y-8 hidden">
+                <div class="bg-white rounded-2xl shadow-sm p-8">
+                    <h2 class="font-display text-xl font-semibold text-walnut mb-6">Macmiilka Xogta</h2>
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-walnut mb-2">Magaca</label>
+                            <input type="text" name="name" required class="w-full px-4 py-3 rounded-lg border border-walnut/20 focus:ring-2 focus:ring-terracotta/50 focus:border-terracotta outline-none" placeholder="Magacaada buuxa">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-walnut mb-2">Iimayl</label>
+                            <input type="email" name="email" required class="w-full px-4 py-3 rounded-lg border border-walnut/20 focus:ring-2 focus:ring-terracotta/50 focus:border-terracotta outline-none" placeholder="email@tusaale.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-walnut mb-2">Telefoonka</label>
+                            <input type="tel" name="phone" required class="w-full px-4 py-3 rounded-lg border border-walnut/20 focus:ring-2 focus:ring-terracotta/50 focus:border-terracotta outline-none" placeholder="+25261...">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-walnut mb-2">Cinwaanka</label>
+                            <input type="text" name="address" required class="w-full px-4 py-3 rounded-lg border border-walnut/20 focus:ring-2 focus:ring-terracotta/50 focus:border-terracotta outline-none" placeholder="Gobol, magaalo, degmo...">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="order-summary" class="bg-white rounded-2xl shadow-sm p-8">
+                    <h2 class="font-display text-xl font-semibold text-walnut mb-6">Qeexitaanka Dalabka</h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b border-walnut/10">
+                                    <th class="text-left py-3 font-medium text-walnut">Alaab</th>
+                                    <th class="text-right py-3 font-medium text-walnut">Qiimo</th>
+                                    <th class="text-center py-3 font-medium text-walnut">Tirada</th>
+                                    <th class="text-right py-3 font-medium text-walnut">Wadarta</th>
+                                </tr>
+                            </thead>
+                            <tbody id="order-items">
+                                <!-- Loaded by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="space-y-2 pt-6 mt-6 border-t border-walnut/10">
+                        <div class="flex justify-between text-walnut/80">
+                            <span>Wadarta (Subtotal)</span>
+                            <span id="checkout-subtotal">$0.00</span>
+                        </div>
+                        <div class="flex justify-between text-walnut/80">
+                            <span>Rarid (Shipping)</span>
+                            <span id="checkout-shipping">$0.00</span>
+                        </div>
+                        <div class="flex justify-between font-semibold text-lg text-walnut pt-2">
+                            <span>Wadarta Guud (Total)</span>
+                            <span id="checkout-total">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-4 bg-walnut text-cream font-medium rounded-full hover:bg-charcoal transition text-lg">
+                    Dalab Ku Diiwaangelin (Place Order)
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-main relative overflow-hidden bg-charcoal mt-20">
+        <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-terracotta/50 to-transparent"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-16">
+                <div class="lg:col-span-2"><a href="index.html" class="font-display text-3xl font-semibold text-cream inline-block mb-6 hover:text-terracotta transition">SomDecor</a><p class="text-cream/70 mb-6 max-w-sm">Curated home decor for those who appreciate beauty in every detail.</p><div class="flex gap-4"><a href="#" class="w-10 h-10 rounded-full bg-cream/10 flex items-center justify-center hover:bg-terracotta transition">𝕏</a><a href="#" class="w-10 h-10 rounded-full bg-cream/10 flex items-center justify-center hover:bg-terracotta transition">📷</a><a href="#" class="w-10 h-10 rounded-full bg-cream/10 flex items-center justify-center hover:bg-terracotta transition">in</a></div></div>
+                <div><h4 class="font-display text-lg font-semibold text-cream mb-6">Shop</h4><ul class="space-y-3 text-cream/70"><li><a href="products.html" class="hover:text-terracotta transition">All Products</a></li><li><a href="products.html?category=lighting" class="hover:text-terracotta transition">Lighting</a></li><li><a href="products.html?category=furniture" class="hover:text-terracotta transition">Furniture</a></li><li><a href="products.html?category=decor" class="hover:text-terracotta transition">Decor</a></li></ul></div>
+                <div><h4 class="font-display text-lg font-semibold text-cream mb-6">Company</h4><ul class="space-y-3 text-cream/70"><li><a href="about.html" class="hover:text-terracotta transition">About Us</a></li><li><a href="contact.html" class="hover:text-terracotta transition">Contact</a></li></ul></div>
+                <div><h4 class="font-display text-lg font-semibold text-cream mb-6">Support</h4><ul class="space-y-3 text-cream/70"><li><a href="contact.html" class="hover:text-terracotta transition">Help</a></li><li><a href="#" class="hover:text-terracotta transition">Shipping</a></li><li><a href="#" class="hover:text-terracotta transition">Returns</a></li></ul></div>
+            </div>
+            <div class="border-t border-cream/10 mt-16 pt-8 flex flex-col md:flex-row justify-between items-center gap-4"><p class="text-cream/50 text-sm">© 2026 SomDecor. All rights reserved.</p><div class="flex gap-6 text-sm"><a href="#" class="text-cream/50 hover:text-cream transition">Privacy</a><a href="#" class="text-cream/50 hover:text-cream transition">Terms</a></div></div>
+        </div>
+    </footer>
+
+    <!-- Success Modal - Somali payment instructions -->
+    <div id="success-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-walnut/50 backdrop-blur-sm p-4">
+        <div class="bg-cream rounded-2xl shadow-2xl max-w-lg w-full p-8 text-center max-h-[90vh] overflow-y-auto">
+            <div class="w-16 h-16 mx-auto mb-6 rounded-full bg-sage/30 flex items-center justify-center">
+                <svg class="w-8 h-8 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            <h2 class="font-display text-2xl font-semibold text-walnut mb-4">Mahadsanid! Dalabkaaga waa la diiwaangeliyay</h2>
+            <div class="text-left text-walnut/80 space-y-4 mb-8">
+                <p><strong>Fadlan sida soo socota:</strong></p>
+                <ol class="list-decimal list-inside space-y-2">
+                    <li>Lacagta (wadarta guud) <strong>numberkaan</strong> kusoo dir</li>
+                    <li>Screenshot ka qaado</li>
+                    <li>WhatsApp numberkaan <a href="https://wa.me/252619000000" target="_blank" class="text-terracotta font-semibold hover:underline">+252619000000</a> kusoo dir screenshotka</li>
+                </ol>
+                <p>Waxaad ku heli doontaa adeegaaga <strong>daqiiqado</strong>. Sidoo kale iimaylkaaga waxaa loogu dirayaa fariintaas.</p>
+                <p class="text-sm">Macmiil qanacsan, qanacsanaantaada ma kusoo gaartay? Waad nala soo xiriiri kartaa.</p>
+            </div>
+            <a href="https://wa.me/252619000000" target="_blank" class="inline-flex items-center gap-2 px-8 py-4 bg-green-600 text-white font-medium rounded-full hover:bg-green-700 transition mb-4">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                WhatsApp +252619000000
+            </a>
+            <a href="index.html" class="block text-walnut/70 hover:text-terracotta text-sm">Guriga u noqo</a>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/theme.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (typeof loadProductsFromAPI === 'function') await loadProductsFromAPI();
+            const cartItems = getCartWithProducts();
+            
+            if (cartItems.length === 0) {
+                document.getElementById('checkout-redirect').classList.remove('hidden');
+                return;
+            }
+
+            document.getElementById('checkout-form').classList.remove('hidden');
+
+            const subtotal = cartItems.reduce((sum, i) => sum + parseFloat(i.subtotal), 0);
+            const shipping = subtotal >= 150 ? 0 : 9.99;
+            const total = subtotal + shipping;
+
+            document.getElementById('order-items').innerHTML = cartItems.map(item => `
+                <tr class="border-b border-walnut/5">
+                    <td class="py-3 text-walnut font-medium">${(item.name || '').replace(/</g, '&lt;')}</td>
+                    <td class="py-3 text-right">$${Number(item.price).toFixed(2)}</td>
+                    <td class="py-3 text-center">${item.quantity}</td>
+                    <td class="py-3 text-right font-medium">$${item.subtotal}</td>
+                </tr>
+            `).join('');
+
+            document.getElementById('checkout-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('checkout-shipping').textContent = shipping === 0 ? 'Bilaash' : `$${shipping.toFixed(2)}`;
+            document.getElementById('checkout-total').textContent = `$${total.toFixed(2)}`;
+
+            document.getElementById('checkout-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const form = e.target;
+                const orderData = {
+                    customer: {
+                        name: form.name?.value?.trim(),
+                        email: form.email?.value?.trim(),
+                        phone: form.phone?.value?.trim(),
+                        address: form.address?.value?.trim()
+                    },
+                    items: cartItems.map(i => ({
+                        productId: i._id || i.id,
+                        name: i.name,
+                        price: Number(i.price),
+                        quantity: i.quantity,
+                        subtotal: parseFloat(i.subtotal)
+                    })),
+                    subtotal,
+                    shipping,
+                    total
+                };
+                try {
+                    const apiBase = window.API_BASE || '';
+                    const res = await fetch(apiBase + '/api/orders', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(orderData)
+                    });
+                    if (!res.ok) throw new Error('Failed to save order');
+                } catch (err) { console.warn('Order save failed:', err); }
+                clearCart();
+                document.getElementById('checkout-form').classList.add('hidden');
+                document.getElementById('success-modal').classList.remove('hidden');
+                document.getElementById('success-modal').classList.add('flex');
+            });
+        });
+    </script>
+</body>
+</html>

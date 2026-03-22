@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>document.documentElement.setAttribute('data-theme',localStorage.getItem('somdecor_theme')||'light');</script>
+    <title>Product | SomDecor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#F5F0E8',
+                        terracotta: '#C17F59',
+                        sage: '#8B9A7D',
+                        walnut: '#5C4033',
+                        charcoal: '#2C2C2C',
+                    },
+                    fontFamily: {
+                        display: ['Playfair Display', 'serif'],
+                        body: ['DM Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="font-body text-charcoal bg-cream antialiased">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-cream/95 backdrop-blur-md border-b border-walnut/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <div class="flex items-center gap-2">
+                    <button id="menu-toggle" class="md:hidden p-2 -ml-2 rounded-lg hover:bg-walnut/10 transition" aria-label="Menu">
+                        <svg class="w-6 h-6 text-walnut" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                    <a href="index.html" class="font-display text-2xl md:text-3xl font-semibold text-walnut">SomDecor</a>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="index.html" class="text-walnut font-medium hover:text-terracotta transition">Home</a>
+                    <a href="products.html" class="text-walnut font-medium hover:text-terracotta transition">Shop</a>
+                    <a href="products.html?category=lighting" class="text-walnut font-medium hover:text-terracotta transition">Lighting</a>
+                    <a href="products.html?category=furniture" class="text-walnut font-medium hover:text-terracotta transition">Furniture</a>
+                    <a href="products.html?category=decor" class="text-walnut font-medium hover:text-terracotta transition">Decor</a>
+                    <a href="about.html" class="text-walnut font-medium hover:text-terracotta transition">About</a>
+                    <a href="contact.html" class="text-walnut font-medium hover:text-terracotta transition">Contact</a>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="theme-toggle" onclick="toggleTheme()" class="p-2 rounded-full hover:bg-walnut/10 transition" aria-label="Toggle theme">
+                        <svg id="theme-sun" class="w-5 h-5 text-walnut" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                        <svg id="theme-moon" class="w-5 h-5 text-walnut hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                    </button>
+                    <a href="cart.html" class="relative p-2 hover:text-terracotta transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-terracotta text-white text-xs w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden border-t border-walnut/10 py-4 px-4">
+            <div class="flex flex-col gap-3">
+                <a href="index.html" class="text-walnut font-medium">Home</a>
+                <a href="products.html" class="text-walnut font-medium">Shop</a>
+                <a href="products.html?category=lighting" class="text-walnut font-medium">Lighting</a>
+                <a href="products.html?category=furniture" class="text-walnut font-medium">Furniture</a>
+                <a href="products.html?category=decor" class="text-walnut font-medium">Decor</a>
+                <a href="about.html" class="text-walnut font-medium">About</a>
+                <a href="contact.html" class="text-walnut font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-20">
+        <div id="product-container" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="product-not-found" class="text-center py-20 hidden">
+                <h2 class="font-display text-2xl text-walnut mb-4">Product not found</h2>
+                <a href="products.html" class="text-terracotta hover:underline">Back to Shop</a>
+            </div>
+            <div id="product-content" class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+                <!-- Loaded by JS -->
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer-main relative overflow-hidden bg-charcoal">
+        <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-terracotta/50 to-transparent"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-16">
+                <div class="lg:col-span-2"><a href="index.html" class="font-display text-3xl font-semibold text-cream inline-block mb-6 hover:text-terracotta transition">SomDecor</a><p class="text-cream/70 mb-6 max-w-sm">Curated home decor for those who appreciate beauty in every detail.</p><div class="flex gap-4"><a href="#" class="w-10 h-10 rounded-full bg-cream/10 flex items-center justify-center hover:bg-terracotta transition">𝕏</a><a href="#" class="w-10 h-10 rounded-full bg-cream/10 flex items-center justify-center hover:bg-terracotta transition">📷</a><a href="#" class="w-10 h-10 rounded-full bg-cream/10 flex items-center justify-center hover:bg-terracotta transition">in</a></div></div>
+                <div><h4 class="font-display text-lg font-semibold text-cream mb-6">Shop</h4><ul class="space-y-3 text-cream/70"><li><a href="products.html" class="hover:text-terracotta transition">All Products</a></li><li><a href="products.html?category=lighting" class="hover:text-terracotta transition">Lighting</a></li><li><a href="products.html?category=furniture" class="hover:text-terracotta transition">Furniture</a></li><li><a href="products.html?category=decor" class="hover:text-terracotta transition">Decor</a></li></ul></div>
+                <div><h4 class="font-display text-lg font-semibold text-cream mb-6">Company</h4><ul class="space-y-3 text-cream/70"><li><a href="about.html" class="hover:text-terracotta transition">About Us</a></li><li><a href="contact.html" class="hover:text-terracotta transition">Contact</a></li></ul></div>
+                <div><h4 class="font-display text-lg font-semibold text-cream mb-6">Support</h4><ul class="space-y-3 text-cream/70"><li><a href="contact.html" class="hover:text-terracotta transition">Help</a></li><li><a href="#" class="hover:text-terracotta transition">Shipping</a></li><li><a href="#" class="hover:text-terracotta transition">Returns</a></li></ul></div>
+            </div>
+            <div class="border-t border-cream/10 mt-16 pt-8 flex flex-col md:flex-row justify-between items-center gap-4"><p class="text-cream/50 text-sm">© 2026 SomDecor. All rights reserved.</p><div class="flex gap-6 text-sm"><a href="#" class="text-cream/50 hover:text-cream transition">Privacy</a><a href="#" class="text-cream/50 hover:text-cream transition">Terms</a></div></div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (typeof loadProductsFromAPI === 'function') await loadProductsFromAPI();
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+            const product = id ? getProductById(id) : null;
+            
+            if (!product) {
+                document.getElementById('product-not-found').classList.remove('hidden');
+                return;
+            }
+            
+            document.title = `${product.name} | SomDecor`;
+            
+            const imgUrl = typeof getImageUrl === 'function' ? getImageUrl(product.image) : (product.image || '');
+            const content = document.getElementById('product-content');
+            content.innerHTML = `
+                <div class="aspect-square rounded-2xl overflow-hidden bg-white shadow-lg">
+                    <img src="${imgUrl}" alt="${(product.name || '').replace(/"/g, '&quot;')}" class="w-full h-full object-cover" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22%3E%3Crect fill=%22%23eee%22 width=%22100%22 height=%22100%22/%3E%3C/svg%3E'">
+                </div>
+                <div>
+                    <span class="inline-block text-sage font-medium uppercase tracking-widest text-sm mb-2">${product.category}</span>
+                    <h1 class="font-display text-4xl md:text-5xl font-semibold text-walnut mb-4">${product.name}</h1>
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="flex text-terracotta">${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5 - Math.floor(product.rating))}</div>
+                        <span class="text-walnut/70">${product.rating} (${Math.floor(Math.random() * 50 + 20)} reviews)</span>
+                    </div>
+                    <p class="text-3xl font-semibold text-terracotta mb-6">$${product.price.toFixed(2)}</p>
+                    <p class="text-walnut/80 mb-8 leading-relaxed">${product.description}</p>
+                    <div class="flex gap-4">
+                        <div class="flex items-center border-2 border-walnut/20 rounded-full overflow-hidden">
+                            <button type="button" id="qty-minus" class="w-12 h-12 flex items-center justify-center hover:bg-walnut/5 transition">−</button>
+                            <input type="number" id="quantity" value="1" min="1" max="99" class="w-16 h-12 text-center border-0 focus:ring-0 focus:outline-none bg-transparent">
+                            <button type="button" id="qty-plus" class="w-12 h-12 flex items-center justify-center hover:bg-walnut/5 transition">+</button>
+                        </div>
+                        <button type="button" id="add-to-cart-btn" class="flex-1 py-4 px-8 bg-walnut text-cream font-medium rounded-full hover:bg-charcoal transition">
+                            Add to Cart
+                        </button>
+                    </div>
+                    <div class="mt-8 pt-8 border-t border-walnut/10">
+                        <p class="text-walnut/70 text-sm">Free shipping on orders over $150</p>
+                        <p class="text-walnut/70 text-sm mt-1">30-day return policy</p>
+                    </div>
+                </div>
+            `;
+            
+            const qtyInput = document.getElementById('quantity');
+            document.getElementById('qty-minus').addEventListener('click', () => {
+                const val = Math.max(1, parseInt(qtyInput.value) - 1);
+                qtyInput.value = val;
+            });
+            document.getElementById('qty-plus').addEventListener('click', () => {
+                const val = Math.min(99, parseInt(qtyInput.value) + 1);
+                qtyInput.value = val;
+            });
+            
+            document.getElementById('add-to-cart-btn').addEventListener('click', () => {
+                const qty = parseInt(qtyInput.value) || 1;
+                addToCart(product._id || product.id, qty);
+                showToast(`Added ${qty} to cart!`);
+            });
+        });
+    </script>
+</body>
+</html>
